@@ -148,8 +148,12 @@
         const list=el("ul","animation-links");
         for (const a of animations) {
           const li=el("li");li.append(externalLink(a.title+" ↗",a.href));list.append(li);
-        } visCell.append(list);
-      } else visCell.append(el("span","pending",l.animations.length?"No matching visualizations":"Not yet uploaded"));
+        }
+        const details = el("details");
+        const label = animations.length === 1 ? "1 visualization" : animations.length + " visualizations";
+        details.append(el("summary","animation-toggle",label),list);
+        visCell.append(details);
+      }
       tr.append(slideCell,visCell);tbody.append(tr);
     }
     table.append(tbody);results.replaceChildren(table);
