@@ -1,0 +1,734 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Angles of projection · All four quadrants | TA111</title>
+<style>
+:root{--ink:#172e49;--muted:#516983;--line:#c7d5e4;--main:#204f98;--top:#00776e;--front:#245bb9;--btn:clamp(37px,4.9vh,56px);--font:Arial,Helvetica,sans-serif;--gap:clamp(6px,.7vw,16px)}
+*{box-sizing:border-box}
+html,body{margin:0;background:#fff;color:var(--ink);font:16px var(--font)}
+body{height:100vh;height:100dvh;min-height:300px}
+#app{height:100%;display:flex;flex-direction:column;overflow:hidden}
+header,.brand,.tools,.transport,.toggle{display:flex;align-items:center}
+header{gap:var(--gap);padding:clamp(6px,1.1vh,16px) clamp(10px,1.5vw,32px) 2px;background:#f5f8fc;font-size:clamp(14px,1.1vw,23px)}
+.brand{gap:.67em;margin-right:auto;white-space:nowrap}
+.brand svg{width:clamp(31px,2.85vw,61px)}
+h1,h2{margin:0}
+h1{font-size:clamp(20px,1.72vw,43px);letter-spacing:-.032em}
+.tools,.transport{gap:calc(var(--gap)*.7)}
+.tools{margin-left:auto}
+button,select{font:inherit;color:inherit;font-weight:600;height:var(--btn);border:1px solid #cad8e8;background:#fff;border-radius:8px;cursor:pointer;white-space:nowrap}
+button{display:inline-flex;align-items:center;justify-content:center;padding:0;width:var(--btn);gap:.45em}
+select{padding:0 .46em}
+button:hover:enabled,select:hover{background:#e5effc}
+button:focus-visible,select:focus-visible,input:focus-visible,.toggle:has(:focus-visible){outline:3px solid #5c9eec;outline-offset:1px}
+button:disabled{opacity:.4;cursor:default}
+button svg,.ico{width:1.38em;height:1.38em;stroke:currentColor;stroke-linejoin:round;stroke-linecap:round;stroke-width:1.85;fill:none}
+#play{width:7.3em;color:white;background:var(--main);border:1px solid var(--main)}
+#play svg{width:1.1em;height:1.1em;fill:currentColor;stroke:none}
+#play:hover{background:#123c7b}
+#jump{color:#1a4278;width:17.6em;min-width:0;padding-right:.1em}
+#options{display:flex;align-items:center;justify-content:center;min-width:8.5em}
+#layer{width:9.2em;color:var(--main)}
+.toggle{gap:.48em;cursor:pointer;font-weight:600;color:#38536e;padding:0 .4em;white-space:nowrap;height:var(--btn)}
+.toggle input{width:1.1em;height:1.1em;accent-color:var(--main);margin:0}
+.track{flex:none;position:relative;height:clamp(16px,2.4vh,28px);background:linear-gradient(#f5f8fc 0 50%,white 50%);display:flex;align-items:center}
+#timeline{appearance:none;-webkit-appearance:none;width:100%;background:transparent;cursor:pointer;height:100%;margin:0;padding:0;--track:linear-gradient(to right,#255aa9 var(--pct),#d1deec var(--pct))}
+input[type=range]::-webkit-slider-runnable-track{height:4px;background:var(--track)}
+input[type=range]::-moz-range-track{height:4px;background:var(--track)}
+input[type=range]::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;width:15px;height:15px;background:#20539e;border:2px solid white;border-radius:50%;box-shadow:0 0 0 1px #98afd062;margin-top:-5.5px}
+input[type=range]::-moz-range-thumb{width:11px;height:11px;background:#20539e;border:2px solid white;border-radius:50%}
+#ticks{pointer-events:none;position:absolute;inset:calc(50% - 2px) 7.5px auto;height:4px}
+.tick{position:absolute;width:3px;height:4px;background:#fff;transform:translateX(-1.5px)}
+#grid{min-height:0;flex:1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:2px;background:var(--line);position:relative}
+.panel{background:#fff;position:relative;overflow:hidden;container-type:size}
+.paneHead{position:absolute;left:3%;top:3%;right:3%;display:flex;align-items:center;justify-content:space-between;z-index:1;pointer-events:none;gap:5px}
+h2{display:flex;align-items:center;gap:.52em;font-size:clamp(16px,min(3.8cqw,6.85cqh),42px);line-height:1.15;letter-spacing:-.025em;white-space:nowrap}
+h2 svg{width:1em;height:1em}
+.order{display:flex;align-items:center;gap:.48em;color:#4b647f;font-size:clamp(12px,min(2.7cqw,4.9cqh),28px);font-weight:600;white-space:nowrap}
+.order svg{width:1.24em;height:1.12em}
+.order .eye{color:#aa382e}.order .front{color:var(--front)}.order .top{color:var(--top)}
+.scene{position:absolute;inset:0;width:100%;height:100%;overflow:hidden;display:block;user-select:none}
+.scene text{font-family:var(--font)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+[hidden]{display:none!important}
+@media(max-width:1120px){.brand svg{display:none}#options{min-width:0}.toggle{padding:0}.tools,.transport{gap:4px}#jump{min-width:0}header{font-size:13px}#play{width:6.8em}h1{font-size:19px}}
+@media(max-width:985px){.brand h1{display:none}.brand svg{display:block}.brand{margin-right:0}#layer{width:8.4em}}
+@media(max-width:820px){:root{--btn:33px}header{font-size:12px;gap:5px;padding:6px 7px 0}.brand{display:none}#play{width:6.4em}select{padding:0 .25em}#jump{margin-right:auto}.tools{margin-left:0}.order{font-size:11px;gap:3px}h2{font-size:14px}}
+@media(max-width:690px) and (min-height:501px){header{display:grid;grid-template-columns:auto 1fr auto;gap:6px 4px;padding:7px 8px 2px}.brand{display:flex;grid-column:1/3;grid-row:1}.brand h1{display:block;font-size:16px}.brand svg{width:23px}#jump{grid-row:2;grid-column:1/4;width:100%}.transport{grid-row:3;grid-column:1/3}.tools{grid-row:3;grid-column:3;justify-self:end}#options{grid-row:1;grid-column:3;justify-self:end}#play{width:6.25em}.order{font-size:clamp(8px,2.35vw,12px)}.paneHead{top:3%;flex-direction:column;gap:7px;align-items:center}.toggle{height:27px}#layer{height:28px;width:9.3em}}
+@media(max-height:500px){:root{--btn:29px}.brand{display:none}header{font-size:12px;padding:4px 6px 0;gap:5px}#play{width:6.3em}#options{margin-left:auto}.track{height:12px}.tools{margin-left:0}.order{font-size:clamp(9px,1.5vw,12px);gap:.22em}h2{font-size:clamp(12px,1.8vw,15px)}#jump{flex:1;min-width:0;margin-right:0}.paneHead{top:2.6%;left:2.6%;right:2.6%}}
+@media(max-height:500px) and (max-width:680px){#options{display:none}#play{width:var(--btn)}#play span{display:none}#jump{width:85px}}
+@media(max-width:356px){#replay{display:none}header{padding-inline:4px}.brand svg{display:none}#play{width:5.7em}}
+@media(max-width:1060px) and (min-width:986px){#jump{width:16.7em}}
+@media(max-width:821px) and (min-width:691px){#jump{width:17em}}
+@media(max-width:740px) and (min-width:691px){.order{font-size:10px}}
+@media(max-width:690px) and (min-height:501px){#jump{font-size:13px}.order{min-height:12px}}
+@media(max-width:640px) and (max-height:500px){.paneHead{flex-direction:column;gap:2px;align-items:center}.order{font-size:9px}}
+@media(max-width:329px){.tools,.transport{gap:2px}#play{width:var(--btn)}#play span{display:none}}
+</style>
+</head>
+<body>
+<main id="app">
+<header aria-label="Playback controls">
+ <div class="brand">
+ <svg viewBox="0 0 54 52" aria-hidden="true" stroke-linejoin="round" stroke-width="1.8"><path d="M12 3 42 13.5 42 49 12 38.5Z" fill="#c3dbfb" stroke="#3764af"/><path d="M2 26 22 15.5 52 26 32 36.5Z" fill="#67cfc3" fill-opacity=".57" stroke="#087f79"/><path d="M12 20.75 42 31.25" stroke="#192f53" stroke-width="2.4" stroke-linecap="round"/></svg>
+ <h1>Angles of projection</h1>
+ </div>
+ <div class="transport">
+  <button id="restart" title="Restart (Home)" aria-label="Restart"><svg viewBox="0 0 24 24"><path d="M4 4v6h6M4.4 10a8.3 8.3 0 1 1 .9 6"/></svg></button>
+  <button id="prev" title="Previous step (←)" aria-label="Previous step"><svg viewBox="0 0 24 24"><path d="m14.5 5-7 7 7 7"/></svg></button>
+  <button id="play" title="Play or pause (Space)" aria-label="Play all"></button>
+  <button id="next" title="Next step (→)" aria-label="Next step"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>
+ </div>
+ <select id="jump" aria-label="Choose step" title="Go to a step (1–9)"></select>
+ <div id="options">
+  <label class="toggle" id="guideSwitch"><input type="checkbox" id="guides" checked>Projectors</label>
+  <select id="layer" hidden aria-label="Inspect the unfolded views" title="Inspect unfolded views"><option value="both">Both views</option><option value="front">Front view</option><option value="top">Top view</option><option value="ink">Line drawing</option></select>
+ </div>
+ <div class="tools">
+  <button id="replay" title="Replay step (R)" aria-label="Replay step"><svg viewBox="0 0 24 24"><path d="M8 7H3V2M3.8 7.1A9 9 0 1 1 3.1 14"/><path d="m10.2 8.7 5.2 3.4-5.2 3.3Z" fill="currentColor" stroke-width="1.3"/></svg></button>
+  <select id="speed" title="Playback speed" aria-label="Playback speed"><option value=".5">0.5×</option><option value=".75">0.75×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2">2×</option></select>
+  <button id="full" aria-label="Fullscreen"></button>
+ </div>
+</header>
+<div class="track"><input id="timeline" type="range" min="0" max="8" step=".001" value="0" aria-label="Lesson timeline"><div id="ticks"></div></div>
+<div id="grid" aria-label="Four synchronised quadrant diagrams"></div>
+<div class="sr" id="summary" aria-live="polite"></div>
+</main>
+<script>
+'use strict';
+// All lengths are in common model units. The front is viewed along +y, the top along −z.
+// The ten vertices come from fitting an orthographic camera to the supplied illustration.
+const $=id=>document.getElementById(id), PI=Math.PI, RAD=PI/180;
+const W=3.2, D=1.98637, H=2.06273, K=1.24674, RUN=.93495;
+const GF=1.75, GT=1.35, HALF=2.43, FMAX=Math.max(GT+H,GF+D)+.58, TMAX=FMAX;
+const C={ink:'#1c2d43',muted:'#536a86',front:'#315db7',top:'#007b74',eye:'#b33c30',
+ gold:'#f2c84e',purple:'#c7a1d6',blue:'#85b6e2',green:'#a0bd55',axis:'#293d56'};
+const clamp=(v,l=0,h=1)=>Math.min(h,Math.max(l,v));
+const mix=(a,b,t)=>a+(b-a)*t, between=(u,v,t)=>u.map((p,i)=>mix(p,v[i],t));
+const smooth=t=>(t=clamp(t),t*t*(3-2*t)), ramp=(x,a,b)=>smooth((x-a)/(b-a));
+const num=x=>+(x.toFixed(3)), pair=p=>num(p[0])+','+num(p[1]);
+function camera(az,el){
+  const a=az*RAD,e=el*RAD,ca=Math.cos(a),sa=Math.sin(a),ce=Math.cos(e),se=Math.sin(e);
+  return ([x,y,z])=>[ca*x+sa*y, se*(sa*x-ca*y)-ce*z];
+}
+
+// +y points behind the Front Plane, +z points above the Top Plane.
+// d selects the depth half of the Top Plane, v the height half of the Front Plane.
+const romans=['','I','II','III','IV'];
+function makeModel(q){
+  const depth=q===2||q===3 ? 1 : -1, v=q<=2 ? 1 : -1;
+  const y0=depth===1 ? GF : -GF-D, z0=v===1 ? GT : -GT-H;
+  const x0=-W/2,x1=W/2, y1=y0+RUN, y2=y0+D, z1=z0+K, z2=z0+H;
+  const edge=(y,z)=>[[x0,y,z],[x1,y,z]];
+  const a=edge(y0,z0), b=edge(y0,z1), c=edge(y1,z2), d=edge(y2,z2), e=edge(y2,z0);
+  const rect=(e0,e1)=>[e0[0],e0[1],e1[1],e1[0]];
+  const faces={gold:rect(a,b),purple:rect(b,c),blue:rect(c,d),green:[a[1],b[1],c[1],d[1],e[1]],left:[a[0],b[0],c[0],d[0],e[0]]};
+  const frontSources=[a,b,c].flat(),topSources=[b,c,d].flat();
+  const projectFront=([x,y,z])=>[x,0,z], projectTop=([x,y,z])=>[x,y,0];
+  const front=frontSources.map(projectFront),top=topSources.map(projectTop);
+  return {q,d:depth,v,roman:romans[q],y0,y1,y2,z0,z1,z2,faces,solid:[...a,...b,...c,...d,...e],
+          frontSources,topSources,front,top};
+}
+const models=[2,1,3,4].map(makeModel);
+// A positive right-hand rotation about x appears clockwise looking from X to Y.
+function turn([x,y,z],deg){
+  const a=deg*RAD,c=deg===90?0:Math.cos(a),s=Math.sin(a);
+  return [x,y*c-z*s,y*s+z*c];
+}
+const panelF=(s,x,v)=>[x,0,s*v],panelT=(s,x,v,a)=>turn([x,s*v,0],a);
+function panelCorners(s,isFront,angle=0){
+ const M=isFront?FMAX:TMAX,pt=isFront?panelF:panelT;
+ return [pt(s,-HALF,0,angle),pt(s,HALF,0,angle),pt(s,HALF,M,angle),pt(s,-HALF,M,angle)];
+}
+function box(pts){
+ const x=pts.map(p=>p[0]),y=pts.map(p=>p[1]);
+ const x0=Math.min(...x),x1=Math.max(...x),y0=Math.min(...y),y1=Math.max(...y);
+ return {x0,x1,y0,y1,cx:(x0+x1)/2,cy:(y0+y1)/2,w:x1-x0,h:y1-y0};
+}
+function fit(cam,pts,w,h,left,right,up,low){
+  const b=box(pts.map(cam)),sc=Math.min((w-left-right)/b.w,(h-up-low)/b.h);
+  return {sc,x:left+(w-left-right)/2-b.cx*sc,y:up+(h-up-low)/2-b.cy*sc};
+}
+function transform(cam,q){
+ return p=>{const [x,y]=cam(p);return [q.x+q.sc*x,q.y+q.sc*y]};
+}
+function line(a,b,col=C.ink,lw=1.5,dash='',alpha=1){
+ return `<path d="M${pair(a)} L${pair(b)}" stroke="${col}" stroke-width="${lw}" fill="none" stroke-linecap="round" opacity="${alpha}"${dash?' stroke-dasharray="'+dash+'"':''}/>`;
+}
+function poly(pts,fill,stroke='none',sw=0,opacity=1){
+ return `<polygon points="${pts.map(pair).join(' ')}" fill="${fill}" fill-opacity="${opacity}" stroke="${stroke}" stroke-width="${sw}" stroke-linejoin="round"/>`;
+}
+function dot([x,y],r=3,col=C.ink,stroke='none',lw=0){
+ return `<circle cx="${num(x)}" cy="${num(y)}" r="${r}" fill="${col}" stroke="${stroke}" stroke-width="${lw}"/>`;
+}
+function txt([x,y],t,sz=16,col=C.ink,wt=600,anchor='middle',halo=0){
+ return `<text x="${num(x)}" y="${num(y+sz*.344)}" font-size="${num(sz)}" font-weight="${wt}" text-anchor="${anchor}" fill="${col}"${halo?' paint-order="stroke fill" stroke="white" stroke-linejoin="round" stroke-width="'+halo+'"':''}>${t}</text>`;
+}
+const group=(s,op=1,props='')=>op<=.00001?'':`<g opacity="${num(op)}" ${props}>${s}</g>`;
+const offset=([x,y],dx,dy)=>[x+dx,y+dy];
+function arrow(a,b,col,lw=2.5,size=11,dash=''){
+ const dx=b[0]-a[0],dy=b[1]-a[1],length=Math.hypot(dx,dy)||1,u=dx/length,v=dy/length;
+ const end=offset(b,-u*size,-v*size);
+ return line(a,offset(b,-u*size*.52,-v*size*.52),col,lw,dash)+poly([b,offset(end,-v*size*.45,u*size*.45),offset(end,-u*size*-.21,-v*size*-.21),offset(end,v*size*.45,-u*size*.45)],col,col,.7);
+}
+function eye([x,y],sz=16,col=C.eye){
+ return `<g transform="translate(${num(x)} ${num(y)}) scale(${sz/16})"><path d="M-16 0Q0-19.5 16 0Q0 19.5-16 0Z" fill="#fff" stroke="${col}" stroke-width="2.3"/><circle r="5.3" fill="${col}"/><circle cx="-1.7" cy="-1.7" r="1.35" fill="white"/></g>`;
+}
+function drawSolid(m,P,lw,az=-35,el=20){
+ const names=['gold','purple','blue','green'];
+ return names.map(name=>{
+   if(name==='green'&&(Math.abs(az)<.0001||el>89.9999)||name==='gold'&&el>89.9999||name==='blue'&&el<.0001)return '';
+   const face=name==='green'&&az<0?m.faces.left:m.faces[name];
+   return poly(face.map(P),C[name],C.ink,lw);
+ }).join('');
+}
+function projected(m,P,front,angle,lw,colour=true){
+ const nodes=(front?m.front:m.top.map(p=>turn(p,angle))).map(P);
+ const [a,b,c,d,e,f]=nodes, colors=front?['gold','purple']:['purple','blue'];
+ const fill=n=>colour?C[colors[n]]:'#fff';
+ return poly([a,b,d,c],fill(0))+poly([c,d,f,e],fill(1))+poly([a,b,f,e],'none',C.ink,lw)+line(c,d,C.ink,lw*.93);
+}
+
+
+// World geometry of both transparent planes. During unfolding the inactive halves
+// have been hidden. Both hinge endpoints keep their original coordinates.
+function drawPlane(P,s,front,angle,attention,thick){
+ const col=front?C.front:C.top, tint=front?'#84afee':'#60cec0';
+ const limit=front?FMAX:TMAX, point=(x,v)=>P((front?panelF:panelT)(s,x,v,angle));
+ const corners=panelCorners(s,front,angle).map(P);
+ let out=poly(corners,tint,'none',0,.20+.095*attention);
+ for(let j=1;j<8;j++){
+    const x=mix(-HALF,HALF,j/8);
+    out+=line(point(x,0),point(x,limit),col,.8*thick,'',.13);
+ }
+ for(let j=1;j<7;j++){
+    const a=limit*j/7;
+    out+=line(point(-HALF,a),point(HALF,a),col,.8*thick,'',.13);
+ }
+ for(let j=1;j<4;j++)out+=line(corners[j],corners[(j+1)%4],col,thick*(1.35+.7*attention),'',.62+.32*attention);
+ return out;
+}
+function rays(P,m,front,u,fs){
+ const src=front?m.frontSources:m.topSources,dst=front?m.front:m.top;
+ const col=front?C.front:C.top;
+ let out='';
+ for(let k=0;k<src.length;k++){
+   const a=P(src[k]),b=P(dst[k]),q=between(a,b,u);
+   out+=line(a,q,col,Math.max(1.25,fs*.09),'5 5',.83);
+   out+=dot(q,fs*.177,col,'#fff',.85);
+ }
+ return out;
+}
+// Blue is fixed, green moves. The orange hatching is drawn only on the
+// intersection of the two coplanar silhouettes after the turn is complete.
+const blue='#235dc6',green='#00786e',orange='#984509';
+const sweepPoint=(s,degrees)=>turn([-s*(HALF+1.14),s*(TMAX+.21),0],degrees);
+function swingBounds(m){
+ const s=m.d;
+ const pts=panelCorners(m.v,true);
+ for(const a of [0,30,60,90])pts.push(...panelCorners(s,false,a),sweepPoint(s,a));
+ return pts;
+}
+function sweep(P,m,a,fs){
+ const pt=t=>P(sweepPoint(m.d,t));
+ const curve=(u,v,style,op)=>{
+  const p=Array.from({length:31},(_,i)=>pair(pt(mix(u,v,i/30))));
+  return '<path d="M'+p.join(' L')+'" fill="none" stroke="'+green+'" stroke-width="'+fs*.16+'" stroke-dasharray="'+style+'" opacity="'+op+'" stroke-linecap="round"/>';
+ };
+ const t=a+clamp((90-a)/30)*15;
+ let out=curve(0,a,'none',.95)+curve(a,90,'4 5',.54);
+ out+=arrow(pt(t-6),pt(t),green,fs*.16,fs*.75);
+ out+=dot(pt(0),fs*.18,green,'white',1);
+ const tip=P(panelT(m.d,-m.d*HALF,TMAX,a));
+ out+=line(pt(a),tip,green,fs*.08,'3 4',.75);
+ out+=dot(tip,fs*.17,green,'white',.9);
+ if(a>.5&&a<87)out+=dot(pt(a),fs*.24,green,'white',.9);
+ return out;
+}
+function overlap(m){
+ const f=m.front.map(p=>p[2]),t=m.top.map(p=>turn(p,90)[2]);
+ const low=Math.max(Math.min(...f),Math.min(...t));
+ const high=Math.min(Math.max(...f),Math.max(...t));
+ const left=Math.max(Math.min(...m.front.map(p=>p[0])),Math.min(...m.top.map(p=>p[0])));
+ const right=Math.min(Math.max(...m.front.map(p=>p[0])),Math.max(...m.top.map(p=>p[0])));
+ if(high<=low||right<=left)return [];
+ return [[left,0,low],[right,0,low],[right,0,high],[left,0,high]];
+}
+function layers(m,P,a,fs,mode,shade){
+ const front=m.front.map(P),top=m.top.map(p=>P(turn(p,a)));
+ const ink=mode==='ink',fw=clamp(fs*.174,1.85,4);
+ const region=q=>[q[0],q[1],q[5],q[4]];
+ const outline=(q,col,sw)=>poly(region(q),'none',col,sw)+line(q[2],q[3],col,sw*.96);
+ if(mode==='front'||mode==='top'){
+   const f=mode==='front';
+   return projected(m,P,f,a,fw,true)+outline(f?front:top,f?blue:green,fw);
+ }
+ let out='';
+ if(!ink){
+   out+=poly(region(front),'#93bcff','none',0,.55)+poly(region(top),'#78ddc0','none',0,.55);
+   const common=overlap(m);
+   if(a===90&&shade>0&&common.length){
+     const id='hatch'+m.q,d=clamp(fs*.72,7,18);
+     out+='<defs><pattern patternUnits="userSpaceOnUse" width="'+d+'" height="'+d+'" id="'+id+'" patternTransform="rotate(35)"><rect width="'+d+'" height="'+d+'" fill="#ffedce"/><path d="M0 0V'+d+'" stroke="#ed9532" stroke-width="'+d*.33+'"/></pattern></defs>';
+     out+=group(poly(common.map(P),'url(#'+id+')'),shade);
+   }
+ }
+ out+=outline(front,ink?C.ink:blue,fw);
+ out+=outline(top,ink?C.ink:green,fw);
+ return out;
+}
+function leader(pt,anchor,word,col,fs,dir){
+ const end=offset(anchor,-dir*fs*.43,0);
+ return line(pt,end,col,fs*.09,'',.84)+dot(pt,.16*fs,col,'white',.7)+txt(anchor,word,fs,col,700,dir>0?'start':'end',3.5);
+}
+const icons={
+ arrow:'<svg class="ico seqArrow" viewBox="0 0 28 24" aria-hidden="true"><path d="M3 12h21m-7.5-7.5L24 12l-7.5 7.5" stroke-width="2.3"/></svg>',
+ full:'<svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg>',
+ small:'<svg viewBox="0 0 24 24"><path d="M9 3v6H3m18 0h-6V3M3 15h6v6m6 0v-6h6"/></svg>',
+ play:'<svg viewBox="0 0 20 20"><path d="M4 2.8q0-1.3 1.4-.55l12 7.1q1 .65 0 1.3l-12 7.1Q4 18.5 4 17.2Z"/></svg>',
+ pause:'<svg viewBox="0 0 20 20"><rect x="4" y="2.5" rx="1.1" width="4.3" height="15"/><rect x="11.7" y="2.5" rx="1.1" width="4.3" height="15"/></svg>'
+};
+// The overview uses the same fixed eye symbols in all four frames. The red
+// arrows describe parallel sight lines. The eyes are direction symbols,
+// not finite centres of perspective.
+const FIXED_FRONT=[0,-8.30,0], FIXED_TOP=[0,0,6.66];
+const overPoints=[...panelCorners(1,true),...panelCorners(-1,true),...panelCorners(1,false),...panelCorners(-1,false),FIXED_TOP];
+const geom=m=>({
+ base:[0,(m.y0+m.y2)/2,(m.z0+m.z2)/2],
+ frontPoint:[0,m.y0,m.z0+K*.59],topPoint:[0,(m.y1+m.y2)*.5,m.z2],
+ frontEye:[0,m.y0-5.62,m.z0+K*.59],topEye:[0,(m.y1+m.y2)*.5,m.z2+4.25]
+});
+const minus=(a,b)=>a.map((v,i)=>v-b[i]);
+const active=m=>[...panelCorners(m.v,true),...panelCorners(m.d,false)];
+const closePts=models.flatMap(m=>[...m.solid,...active(m)].map(p=>minus(p,geom(m).base)));
+const swingPts=models.flatMap(swingBounds);
+function cameraFrames(w,h,fs){
+ const overview=camera(-65,10);
+ const a=fit(overview,overPoints,w,h,.9*fs,1.2*fs,1.1*fs,fs*.65);
+ a.sc=Math.min(a.sc,(w-fs*4.6)/13.4);
+ a.x=w*.472;a.y=h*.50+1.08*a.sc;
+ const narrow=w<33*fs,compact=w<28.9*fs||h>w*.75;
+ const withLabels=w-9.2*fs-overview(FIXED_FRONT)[0]*a.sc;
+ if(!compact && withLabels>=6.7*fs-overview([-HALF,TMAX,0])[0]*a.sc)
+   a.x=Math.min(a.x,withLabels);
+ if(compact){
+   a.sc=Math.min((w-2.9*fs)/13.63,(h-fs*4.6)/11.3);
+   a.x=w*.444;a.y=h*.5+1.08*a.sc;
+ }
+ const view=(az,el,front)=>{
+   const g=geom(models[0]),eye=front?g.frontEye:g.topEye;
+   const b=fit(camera(az,el),[...closePts,minus(eye,g.base)],w,h,fs*1.45,fs*1.75,fs*(front ? .78 : 1.1),fs*.78);
+   if(front){
+     const room=(narrow?2.2:7.04)*fs;
+     const span=HALF*Math.cos(az*RAD)+(GF+D/2)*Math.abs(Math.sin(az*RAD));
+     const edge=(D/2+5.62)*Math.abs(Math.sin(az*RAD));
+     b.sc=Math.min(b.sc,(w-2*room)/(2*span),(w-room-1.68*fs)/(span+edge));
+     if(narrow)b.sc=Math.min(b.sc,(h-4*fs)/5.8);
+     b.x=clamp(w*.49,room+b.sc*span,Math.min(w-room-b.sc*span,w-1.69*fs-b.sc*edge));
+     b.y=h/2;
+   }else if(compact){
+     const b2=fit(camera(az,el),[...closePts,minus(eye,g.base)],w,h,fs*2.3,fs*2.3,fs*1.42,fs*2.8);
+     Object.assign(b,b2);
+   }
+   return {...b,az,el};
+ };
+ const fold=fit(camera(-44,22),swingPts,w,h,fs*1.45,fs*1.45,fs*.54,fs*.54);
+ const flat=Math.min((h-1.4*fs)/(2*(GF+D)),(w-2*fs*6.9)/W);
+ return [{...a,az:-65,el:10},view(-65,12,true),view(-19,25,false),
+     {...fold,az:-44,el:22},{sc:flat,x:w/2,y:h/2,az:0,el:0}];
+}
+function pose(m,p,sets){
+ const zoom=ramp(p,1.07,1.93),above=ramp(p,3.08,3.92);
+ const fold=ramp(p,5.24,5.98),face=ramp(p,7.04,7.96);
+ const [o,f,t,u,b]=sets,g=geom(m);
+ const fromOrigin=c=>transform(camera(c.az,c.el),c)(g.base);
+ // Interpolate the on-screen centre of the block, then recover the
+ // origin. This keeps the object and eye aligned between panels.
+ function centred(from,to,ease,pt1,pt2){
+   const az=mix(from.az,to.az,ease),el=mix(from.el,to.el,ease);
+   const sc=mix(from.sc,to.sc,ease);
+   const c=between(pt1,pt2,ease),v=camera(az,el)(g.base);
+   return {az,el,sc,x:c[0]-v[0]*sc,y:c[1]-v[1]*sc};
+ }
+ let c;
+ if(p<=2)c=centred(o,f,zoom,fromOrigin(o),[f.x,f.y]);
+ else if(p<=5)c=centred(f,t,above,[f.x,f.y],[t.x,t.y]);
+ else if(p<6)c=centred(t,u,fold,[t.x,t.y],fromOrigin(u));
+ else c={az:u.az*(1-face),el:u.el*(1-face),sc:mix(u.sc,b.sc,face),x:mix(u.x,b.x,face),y:mix(u.y,b.y,face)};
+ return {P:transform(camera(c.az,c.el),c),...g,zoom,above,fold,face,sc:c.sc};
+}
+function planeLabel(pt,anchor,text,col,fs,dir,w,h){
+ const sz=fs*(text==='Top Plane'?4.79:5.6);
+ const x=clamp(anchor[0],dir<0?sz+.28*fs:.28*fs,w-(dir<0?.28*fs:sz+.28*fs));
+ const y=clamp(anchor[1],fs*.65,h-fs*.65);
+ if((x-pt[0])*dir<fs*.65){
+   return txt([clamp(pt[0],sz/2+.3*fs,w-sz/2-.3*fs),clamp(pt[1]+(pt[1]<h/2?-1:1)*fs*1.02,fs*.65,h-fs*.65)],text,fs,col,700,'middle',4);
+ }
+ return leader(pt,[x,y],text,col,fs,dir);
+}
+function overview(P,m,p,w,h,fs){
+ let out='';
+ const open=ramp(p,.12,.94),compact=w<28.9*fs||h>w*.75;
+ for(const item of models){
+  const focus=item.q===m.q;
+  const q=P([0,item.d*(focus?5.72:2.97),item.v*2.36]);
+  if(focus){
+   const r=fs*.83;
+   out+=group(dot(q,r,'#2657a0')+txt(q,item.roman,1.02*fs,'white',700),1-ramp(open,0,.26));
+  }else out+=group(txt(q,item.roman,1.18*fs,'#5a718e',700,'middle',3),1-ramp(open,.02,.35));
+ }
+ const fpt=P([0,0,FMAX]),tpt=P([-HALF,TMAX,0]);
+ if(!compact){
+  out+=planeLabel(fpt,offset(fpt,-4.88*fs,-fs*1.10),'Front Plane',blue,fs,-1,w,h);
+  out+=planeLabel(tpt,offset(tpt,-1.22*fs,fs*.42),'Top Plane',green,fs,-1,w,h);
+ }
+ if(compact){
+    const bottom=P([0,0,-FMAX]);
+    const left=P([-HALF,TMAX,0]);
+    out+=leader(bottom,offset(bottom,-.96*fs,1.12*fs),'Front Plane',blue,fs,-1);
+    const far=P([HALF,-TMAX,0]);
+    const away=m.d===1?far:left;
+    out+=leader(away,offset(away,m.d*.06*fs,m.v*fs*1.78),'Top Plane',green,fs,-m.d);
+ }
+ const eyeF=P(FIXED_FRONT),eyeT=P(FIXED_TOP);
+ const arrows=(front)=>{
+  const start=front?eyeF:eyeT;
+  const v=front?[0,1,0]:[0,0,-1];
+  const delta=minus(P(v),P([0,0,0]));
+  const distance=Math.hypot(...delta);
+  const pt=k=>offset(start,...delta.map(v=>v*k*fs/distance));
+  const near=pt(front?1.38:.87),far=pt(front?3.10:2.03);
+  let g=group(arrow(near,far,C.eye,fs*.141,fs*.53),1-ramp(open,0,.3));
+  const label=front?'Front':'Top',word=(compact||w-eyeF[0]<fs*9.12)?label:label+' observer';
+  const where=offset(start,fs*1.42,0);
+  let aa='start';
+  if(front&&w-start[0]<4.2*fs){where[0]=start[0];where[1]+=1.4*fs;aa='middle';}
+  g+=eye(start,fs*1.03)+txt(where,word,fs,C.eye,700,aa,3.5);
+  return g;
+ };
+ if(open>0){
+  const g=geom(m);
+  for(const front of [true,false]){
+   const point=front?g.frontPoint:g.topPoint;
+   const plane=front?[0,0,point[2]]:[0,point[1],0];
+   const first=front?m.d>0:m.v<0;
+   const start=front?P([0,FIXED_FRONT[1]+1.25,point[2]]):P([0,point[1],FIXED_TOP[2]-1.37]);
+   const a=P(first?plane:point),b=P(first?point:plane);
+   const t=ramp(open,front?0:.22,front ? .77 : 1);
+   const end=between(start,a,t);
+   const len=Math.hypot(...minus(start,end));
+   const startBase=front?P([0,FIXED_FRONT[1]+1.25,0]):P([0,0,FIXED_TOP[2]-1.37]);
+   let sight=line(front?eyeF:eyeT,startBase,C.eye,fs*.092,'',.84)+line(startBase,start,C.eye,fs*.073,'3 4',.62);
+   sight+=arrow(start,end,C.eye,fs*.137,Math.min(fs*.65,len*.50));
+   sight+=group(line(a,b,C.eye,fs*.09,'4 4')+dot(P(plane),.17*fs,'white',C.eye,fs*.105)+dot(P(point),.14*fs,C.eye),ramp(t,.73,1));
+   out+=group(sight,ramp(t,0,.17));
+  }
+ }
+ return out+arrows(true)+arrows(false);
+}
+function sightline(m,cam,isF,fs,amount,w,h){
+ const {P,frontEye,topEye,frontPoint,topPoint}=cam;
+ const start=P(isF?frontEye:topEye),pt=isF?frontPoint:topPoint;
+ const point=P(pt),plane=P(isF?[0,0,pt[2]]:[0,pt[1],0]);
+ const first=isF?m.d>0:m.v<0;
+ const a=first?plane:point,b=first?point:plane,dist=Math.hypot(...minus(a,start));
+ const from=between(start,a,Math.min(.52,(isF?1.5:1.05)*fs/dist));
+ const end=between(from,a,amount);
+ let out=eye(start,fs*1.12);
+ const word=(isF?'Front':'Top')+(w>25*fs?' observer':'');
+ let tx=isF?[Math.min(start[0],w-fs*(w>25*fs?4.05:1.79)),start[1]+fs*1.57]:offset(start,fs*1.54,0);
+ out+=txt(tx,word,fs,C.eye,700,isF?'middle':'start',4);
+ if(amount>.04)out+=arrow(from,end,C.eye,.155*fs,Math.min(fs*.78,.48*Math.hypot(...minus(end,from))));
+ out+=group(line(a,b,C.eye,.108*fs,'5 5')+dot(plane,.216*fs,'white',C.eye,.115*fs)+dot(point,.161*fs,C.eye),ramp(amount,.68,1));
+ return out;
+}
+function planeNames(m,cam,p,fs,w,h){
+ const {P,zoom,above,fold}=cam;
+ const a=ramp(zoom,.76,1)*(1-ramp(fold,.02,.5))*(1-ramp(above,.0,.32)+ramp(above,.73,1));
+ if(a===0)return '';
+ if(w<33*fs && above<.5){
+   const f=P(panelF(m.v,m.v*HALF,FMAX)),t=P(panelT(m.d,-m.v*HALF,TMAX,0));
+   const fx=clamp(f[0]-m.v*.9*fs,fs*3.2,w-fs*3.2),tx=clamp(t[0]+m.v*.85*fs,fs*2.6,w-fs*2.6);
+   const fl=txt([fx,clamp(f[1]-m.v*fs*.97,fs*.72,h-fs*.72)],'Front Plane',fs,blue,700,'middle',4);
+   const tl=txt([tx,clamp(t[1]+m.v*fs*1.03,fs*.73,h-fs*.73)],'Top Plane',fs,green,700,'middle',4);
+   return group(fl+tl,a);
+ }
+ if((w<28.9*fs||h>w*.75)&&above>.5){
+    const f=box(panelCorners(m.v,true).map(P)),t=box(panelCorners(m.d,false).map(P));
+    const fx=clamp(w*.5+m.d*fs*5.75,3.25*fs,w-3.25*fs);
+    const tx=clamp(w*.5-m.d*fs*5.25,2.85*fs,w-2.85*fs);
+    const fl=txt([fx,clamp(m.v===1?f.y0-1.64*fs:f.y1+1.64*fs,fs*.72,h-fs*.72)],'Front Plane',fs,blue,700,'middle',4);
+    const tl=txt([tx,clamp(m.v===1?t.y1+1.12*fs:t.y0-1.12*fs,fs*.73,h-fs*.73)],'Top Plane',fs,green,700,'middle',4);
+    return group(fl+tl,a);
+ }
+ const f=P(panelF(m.v,m.d*HALF,FMAX*(m.q===3?mix(.38,.78,above):.78))),t=P(panelT(m.d,-m.d*HALF,TMAX*.89,0));
+ const f2=offset(f,m.d*fs*1.25,m.q===3?mix(-.83,.32,above)*fs:-m.v*.32*fs);
+ const t2=offset(t,-m.d*fs*1.42,m.v*.55*fs);
+ let names=planeLabel(f,f2,'Front Plane',blue,fs,m.d,w,h);
+ names+=planeLabel(t,t2,'Top Plane',green,fs,-m.d,w,h);
+ return group(names,a);
+}
+function flatLabels(m,P,mode,fs){
+ if(mode==='ink')return '';
+ let out='';
+ const same=m.d===m.v;
+ const f=P([-W/2,0,same?m.v*(GT+.18):(m.z0+m.z2)/2]);
+ const t=P([W/2,0,same?m.d*(GF+D-.13):(m.y0+m.y2)/2]);
+ if(mode!=='top')out+=leader(f,offset(f,-1.11*fs,0),'Front view',blue,fs,-1);
+ if(mode!=='front')out+=leader(t,offset(t,1.13*fs,0),'Top view',green,fs,1);
+ if(same&&mode==='both'){
+  const side=P([-W/2,0,m.d*(GF+.65*(GT+H-GF))]);
+  out+=leader(side,offset(side,-fs*1.12,0),'Overlap',orange,fs,-1);
+ }
+ return out;
+}
+function diagram(m,p,w,h,fs,set,mode='both',showGuides=true){
+ const cam=pose(m,p,set),{P,zoom,above,fold,face,sc}=cam;
+ const angle=90*clamp(p-6);
+ const ink=clamp(fs*.131,1.35,4.5),wt=clamp(fs/16,.74,2.4);
+ const wide=1-ramp(zoom,.01,.34);
+ const solid=1-ramp(p,5.05,5.54),change=ramp(p,5.45,5.98);
+ const viewF=ramp(p,2.42,2.96)*(1-.83*ramp(p,3.01,3.78)*(1-ramp(p,5.14,5.6)));
+ const viewT=ramp(p,4.42,4.96);
+ const attF=ramp(p,1.20,1.94)*(1-ramp(p,3.01,3.5));
+ const attT=ramp(p,3.45,3.98)*(1-ramp(p,5.19,5.8));
+ const frontNear=m.d>0,topNear=m.v<0;
+ const frontRays=p>2&&p<3.31,topRays=p>4&&p<5.31;
+ const frontEye=ramp(p,1.62,1.95)*(1-ramp(p,3.01,3.34));
+ const topEye=ramp(p,3.59,3.98)*(1-ramp(p,5.01,5.34));
+ const seen=ramp(face,.70,1);
+ const sheet=(isF,near)=>{
+   const sheetAtt=isF?attF:attT;
+   const atten=1-.51*(isF?attT:attF);
+   const op=(1-ramp(face,.01,.85))*atten*(near?1-.42*solid*(1-sheetAtt):1);
+   let r=op===0?'':group(drawPlane(P,isF?m.v:m.d,isF,angle,sheetAtt,wt),op);
+   if(change<1){
+    const amount=isF?viewF:viewT;
+    if(amount>0)r+=group(projected(m,P,isF,angle,ink,true),amount*(1-change));
+   }
+   return r;
+ };
+ const axis=[P([-HALF,0,0]),P([HALF,0,0])],origin=P([0,0,0]);
+ const reach=Math.min(w/2-1.7*fs,Math.max(w*.31,sc*(HALF+.8)));
+ const X=between(axis[0],[w/2-reach,origin[1]],seen),Y=between(axis[1],[w/2+reach,origin[1]],seen);
+ const hinge=line(X,Y,C.axis,wt*2.35)+group(dot(X,fs*.16,C.axis)+dot(Y,fs*.16,C.axis),1-seen);
+ let geo='',behind='',near='',guides='';
+ if(wide>0)geo+=group(drawPlane(P,-m.v,true,0,0,wt)+drawPlane(P,-m.d,false,0,0,wt),wide*.85);
+ if(frontNear)near+=sheet(true,true);else behind+=sheet(true,false);
+ if(topNear)near+=sheet(false,true);else behind+=sheet(false,false);
+ if(showGuides&&(frontRays||topRays)){
+   const u=p-(frontRays?2:4);
+   guides=group(rays(P,m,frontRays,ramp(u,0,.67),fs),ramp(u,0,.13)*(1-ramp(u,1,1.27)));
+ }
+ const inFront=frontRays?frontNear:topNear;
+ geo+=behind;
+ if(!frontNear&&!topNear)geo+=hinge;
+ if(!inFront)geo+=guides;
+ if(solid>0)geo+=group(drawSolid(m,P,ink),solid);
+ geo+=near;
+ if(inFront)geo+=guides;
+ if(change>0)geo+=group(layers(m,P,angle,fs,face>.999?mode:'both',angle===90?1:0),change);
+ if(frontNear||topNear)geo+=hinge;
+ const ends=txt(offset(X,-fs*.82,fs*.37*(1-seen)*(1-wide)),'X',fs*.94,C.axis,700,'middle',3.6)+
+             txt(offset(Y,fs*.82,-fs*.37*(1-seen)*(1-wide)),'Y',fs*.94,C.axis,700,'middle',3.6);
+ const xy=offset(m.d>0?Y:X,m.d*fs*1.11,-m.d*fs*.33);
+ const split=Math.max(1-ramp(zoom,.11,.59),ramp(fold,.48,.97));
+ geo+=group(ends,split*(1-ramp(p,.08,.48)*(1-ramp(zoom,.23,.69))))+group(txt(xy,'XY',fs*.95,C.axis,700,'middle',4),1-split);
+ if(wide>0)geo+=group(overview(P,m,p,w,h,fs),wide);
+ if(frontEye>0)geo+=group(sightline(m,cam,true,fs,ramp(p,1.62,1.99),w,h),frontEye);
+ if(topEye>0)geo+=group(sightline(m,cam,false,fs,ramp(p,3.61,3.99),w,h),topEye);
+ geo+=planeNames(m,cam,p,fs,w,h);
+ if(fold>.52&&face<.5){
+   const fp=P(panelF(m.v,m.d*HALF,FMAX*.74));
+   const fl=planeLabel(fp,offset(fp,m.d*1.43*fs,0),'Front Plane',blue,fs,m.d,w,h);
+   const tp=P(panelT(m.d,-m.d*HALF,TMAX*.59,angle));
+   const tl=w<26*fs?txt(offset(tp,0,m.d*1.87*fs),'Top Plane',fs,green,700,'middle',4):planeLabel(tp,offset(tp,-m.d*.96*fs,m.d*1.73*fs),'Top Plane',green,fs,-m.d,w,h);
+   const tr=group(tl,1-ramp(angle,8,36));
+   geo+=group(fl+tr+sweep(P,m,angle,fs),ramp(fold,.52,.99)*(1-ramp(face,.07,.47)));
+ }
+ if(seen>0)geo+=group(flatLabels(m,P,mode,fs),seen);
+ return geo;
+}
+function drawing(m,p,w,h,mode,show){
+ const tall=h>w*.84;
+ const cap=tall?Math.min(h*.19,53):Math.min(h*.112,Math.max(24,w*.055));
+ const fs=clamp(Math.min(w/29,(h-cap)/16.65),10.9,39);
+ const ratio=Math.min(1,w/(fs*21.5));
+ const width=w/ratio,height=Math.min((h-cap)/ratio,width*1.08);
+ const off=cap+(h-cap-ratio*height)*.5;
+ const stage=cameraFrames(width,height,fs);
+ return group(diagram(m,p,width,height,fs,stage,mode,show),1,'transform="translate(0 '+off+') scale('+ratio+')"');
+}
+const steps=['Four quadrants','Observer positions','Look from the front','Project the front view','Look from above','Project the top view','Fix the Front Plane','Rotate the Top Plane','Compare the views'];
+const total=steps.length-1;
+const state={pos:0,step:-1,auto:false,moving:false,wait:0,tick:0,raf:0};
+const duration=[0,2300,2850,2450,2850,2450,2700,5200,2500],holds=[2600,3750,3000,3350,3000,3350,2850,3000,0];
+function marker(m){
+ return '<svg aria-hidden="true" viewBox="0 0 22 22">'+models.map((q,i)=>'<rect x="'+(i%2*12)+'" y="'+Math.floor(i/2)*12+'" width="10" height="10" rx="2" fill="'+(q===m?'#2559a6':'#c6d5e6')+'"/>').join('')+'</svg>';
+}
+$('grid').innerHTML=models.map(m=>'<section class="panel" aria-labelledby="label'+m.q+'"><div class="paneHead"><h2 id="label'+m.q+'">'+marker(m)+'Quadrant '+m.roman+'</h2><div id="order'+m.q+'" class="order"></div></div><svg class="scene" role="img" id="scene'+m.q+'"></svg></section>').join('');
+$('jump').innerHTML=steps.map((s,i)=>'<option value="'+i+'">'+(i+1)+' / '+steps.length+'  ·  '+s+'</option>').join('');
+$('jump').onchange=()=>{const n=Number($('jump').value);$('jump').blur();advance(n)};
+$('layer').onchange=()=>{stop();state.pos=total;paint();playIcon();$('layer').blur()};
+$('speed').onchange=()=>$('speed').blur();
+function order(m,n){
+ if(n>=2&&n<=5){
+  const front=n<4,first=front?m.d>0:m.v<0;
+  const plane=front?'<span class="front">Front Plane</span>':'<span class="top">Top Plane</span>';
+  const eye='<span class="eye">Observer</span>';
+  return (first?[eye,plane,'Object']:[eye,'Object',plane]).join(icons.arrow);
+ }
+ if(n===6||n===7)return '<span class="front">Front view</span><span>·</span><span class="top">Top view</span>';
+ return '';
+}
+function sync(n){
+ $('jump').value=n;
+ $('prev').disabled=n===0;$('replay').disabled=n===0;
+ $('guideSwitch').hidden=n===8;
+ $('layer').hidden=n!==8;
+ $('summary').textContent=steps[n];
+ for(const m of models){
+   $('order'+m.q).innerHTML=order(m,n);
+   const result=m.d===m.v?'Views overlap '+(m.v>0?'above':'below')+' XY.':(m.v===1?'Front view above XY, top view below.':'Top view above XY, front view below.');
+   $('scene'+m.q).setAttribute('aria-label','Quadrant '+m.roman+'. '+steps[n]+'. '+(n===8?result:n<=1?'Front observer to the right, top observer above.':$('order'+m.q).textContent));
+ }
+}
+function paint(){
+ const p=state.pos,n=Math.ceil(p-1e-8)||0;
+ if(n!==state.step){if(n<8)$('layer').value='both';state.step=n;sync(n)}
+ $('next').disabled=p>=total;
+ $('timeline').value=p;
+ $('timeline').style.setProperty('--pct',p*100/total+'%');
+ $('timeline').setAttribute('aria-valuetext','Step '+(n+1)+' of 9. '+steps[n]);
+ if(n===7)$('jump').options[7].textContent='8 / 9  ·  Rotate the Top Plane  '+Math.round(clamp(p-6)*90)+'°';
+ else if($('jump').options[7].textContent!=='8 / 9  ·  Rotate the Top Plane')$('jump').options[7].textContent='8 / 9  ·  Rotate the Top Plane';
+ const b=$('scene2').getBoundingClientRect();
+ if(b.width<5||b.height<5)return;
+ const w=b.width,h=b.height;
+ for(const m of models){
+  const svg=$('scene'+m.q);
+  svg.setAttribute('viewBox','0 0 '+w+' '+h);
+  svg.innerHTML=drawing(m,p,w,h,$('layer').value,$('guides').checked);
+ }
+}
+function playIcon(){
+ const inMotion=state.auto||state.moving;
+ const wording=inMotion?'Pause':state.pos===0?'Play all':state.pos===total?'Replay all':'Play';
+ $('play').innerHTML=(inMotion?icons.pause:icons.play)+'<span>'+wording+'</span>';
+ $('play').setAttribute('aria-label',wording);
+}
+function stop(){
+ cancelAnimationFrame(state.raf);state.raf=0;state.auto=false;state.moving=false;state.wait=0;state.tick=0;playIcon();
+}
+function seek(pos){
+ stop();state.pos=clamp(pos,0,total);paint();playIcon();
+}
+function frame(now){
+ if(!state.auto&&!state.moving)return;
+ const dt=state.tick?Math.min(now-state.tick,105)*Number($('speed').value):0;
+ state.tick=now;
+ if(state.moving){
+   const k=state.step;
+   state.pos=Math.min(k,state.pos+dt/duration[k]);paint();
+   if(state.pos>=k-1e-8){
+     if(state.pos!==k){state.pos=k;paint()}
+     state.pos=k;state.moving=false;state.wait=holds[k];
+     if(k===total||!state.auto){stop();return}
+   }
+ }else if(state.auto){
+   state.wait-=dt;
+   if(state.wait<=0){
+    if(state.step>=total){stop();return}
+    advance(state.step+1,true);return;
+   }
+ }
+ state.raf=requestAnimationFrame(frame);
+}
+function advance(index,auto=false){
+ stop();
+ const n=clamp(index,0,total);
+ if(n===0){seek(n);return}
+ if(n===8)$('layer').value='both';
+ state.pos=n-1+.00001;state.auto=auto;state.moving=true;paint();playIcon();
+ state.raf=requestAnimationFrame(frame);
+}
+function toggle(){
+ if(state.auto||state.moving){stop();return}
+ if(state.pos>=total)seek(0);
+ state.auto=true;
+ state.moving=state.pos<state.step-1e-8;
+ state.wait=state.pos===0?holds[0]:450;state.tick=0;
+ playIcon();state.raf=requestAnimationFrame(frame);
+}
+function previous(){
+ if(state.step<=0)return;
+ seek(state.step-1);
+}
+function next(){
+ if(state.pos>=total||state.step===total&&state.moving)return;
+ if(state.pos<state.step-1e-8&&!state.moving){
+    state.moving=true;state.auto=false;state.tick=0;playIcon();
+    state.raf=requestAnimationFrame(frame);
+ }else advance(state.step+1);
+}
+$('next').onclick=next;$('prev').onclick=previous;$('play').onclick=toggle;
+$('restart').onclick=()=>seek(0);$('replay').onclick=()=>advance(state.step);
+$('timeline').oninput=e=>{
+ const p=Number(e.target.value);
+ seek(Math.abs(p-Math.round(p))<.065?Math.round(p):p);
+};
+$('guides').onchange=paint;
+$('ticks').innerHTML=Array.from({length:total-1},(_,k)=>`<i class="tick" style="left:${(k+1)*100/total}%"></i>`).join('');
+function fullIcon(){
+ const inside=!!(document.fullscreenElement||document.webkitFullscreenElement||document.body.classList.contains('present'));
+ const label=inside?'Exit fullscreen':'Fullscreen';
+ $('full').innerHTML=inside?icons.small:icons.full;
+ $('full').title=label+' (F)';$('full').setAttribute('aria-label',label);
+}
+async function fullscreen(){
+ const d=document.documentElement;
+ const fallback=()=>{document.body.classList.toggle('present');window.scrollTo(0,0);fullIcon();paint()};
+ try{
+  if(document.fullscreenElement)await document.exitFullscreen();
+  else if(document.webkitFullscreenElement)document.webkitExitFullscreen();
+  else if(document.body.classList.contains('present'))fallback();
+  else if(d.requestFullscreen)await d.requestFullscreen();
+  else if(d.webkitRequestFullscreen)d.webkitRequestFullscreen();
+  else fallback();
+ }catch(err){fallback()}
+}
+$('full').onclick=fullscreen;
+document.addEventListener('fullscreenchange',fullIcon);document.addEventListener('webkitfullscreenchange',fullIcon);
+document.addEventListener('keydown',ev=>{
+ if(ev.ctrlKey||ev.metaKey||ev.altKey)return;
+ if(ev.target.tagName==='SELECT')return;
+ if(/^[1-9]$/.test(ev.key)){advance(Number(ev.key)-1);return}
+ if(ev.target.type==='range'&&['ArrowLeft','ArrowRight','Home','End','PageUp','PageDown'].includes(ev.key)){
+   if(['ArrowLeft','ArrowRight'].includes(ev.key)){
+      ev.preventDefault();
+      const dir=ev.key==='ArrowLeft'?-1:1;
+      if(dir<0)previous();else next();
+   }
+   return;
+ }
+ if(ev.code==='Space'&&ev.target.type==='checkbox')return;
+ if(ev.code==='Space'){ev.preventDefault();toggle()}
+ else if(ev.key==='ArrowRight'){ev.preventDefault();next()}
+ else if(ev.key==='ArrowLeft'){ev.preventDefault();previous()}
+ else if(ev.key==='Home'){ev.preventDefault();seek(0)}
+ else if(ev.key==='End'){ev.preventDefault();seek(total)}
+ else if(ev.key.toLowerCase()==='r'&&state.step!==0)advance(state.step);
+ else if(ev.key.toLowerCase()==='f')fullscreen();
+ else if(ev.key==='Escape'&&document.body.classList.contains('present'))fullscreen();
+});
+document.addEventListener('visibilitychange',()=>{state.tick=0});
+
+const observer=new ResizeObserver(()=>paint());
+observer.observe($('grid'));
+window.addEventListener('resize',paint);
+fullIcon();seek(0);
+</script>
+</body>
+</html>

@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Three-hole plate | Interactive 3D model</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:white;color:#17384b;font:15px Arial,Helvetica,sans-serif}
+main{height:100%;height:100dvh;min-height:300px;display:flex;flex-direction:column;align-items:center;background:white}
+#stage{position:relative;width:100%;min-height:120px;flex:1;cursor:grab;touch-action:none;user-select:none;overflow:hidden}
+#stage:active{cursor:grabbing}#stage svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#panel{width:min(1050px,96%);margin:0 auto max(16px,env(safe-area-inset-bottom));border:1px solid #dae5ea;background:white;border-radius:14px;box-shadow:0 4px 16px #16394e0c}
+.row,button,.views,section{display:flex;align-items:center;justify-content:center;gap:6px}
+.row{padding:10px 13px}.row+.row{border-top:1px solid #e0e8ed;padding:7px 13px}
+button,select{font:600 14px Arial,Helvetica,sans-serif;white-space:nowrap;border:0;color:inherit;background:transparent;border-radius:8px;cursor:pointer;height:37px;padding:0 12px}
+button:focus-visible,select:focus-visible,input:focus-visible,#stage:focus-visible{outline:3px solid #62b5cb;outline-offset:-3px}
+button:hover,select:hover{background:#edf4f7}button[aria-pressed=true]{color:#0d6072;background:#e1f2f5}
+button:disabled{opacity:.38;cursor:default}
+button svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+#play{background:#135f75;color:white;min-width:94px}#play:hover{background:#0e4e62}
+#play svg{fill:currentColor;stroke:none;width:16px}
+#play[data-state=playing] .start,#play[data-state=paused] .stop{display:none}
+select{font-weight:500;padding:0 6px;border:1px solid #d9e4e8}
+#seek{min-width:45px;flex:1;height:25px;margin:0 8px;accent-color:#17667b;cursor:pointer}
+time{font-size:13px;font-variant-numeric:tabular-nums;color:#466176;margin-right:8px}
+[hidden]{display:none!important}.tool{width:37px;padding:0}.sep{width:1px;height:23px;background:#dbe5e9;margin:0 4px}
+.views{flex:1;gap:4px}.views button{flex:1;padding:0 7px}
+#lines{font-weight:500;border:1px solid #d9e4e8}
+@media(max-width:890px){.row{gap:3px;padding:7px}.row+.row{padding:6px}.views button,#lines{font-size:13px;padding:0 6px}.views{gap:1px}#play{min-width:40px}#play span{display:none}.sep{margin:0 2px}}
+@media(max-width:685px){.row{flex-wrap:wrap;justify-content:space-between}.views{flex:1 0 100%;flex-wrap:wrap}.views button{min-width:23%}#lines{margin:auto}#panel{margin-bottom:6px}.row+.row .sep{display:none}#seek{order:-2;flex:1 0 calc(100% - 120px)}time{order:-1}button,select{height:33px}}
+@media(max-height:505px) and (min-width:600px){#panel{margin-bottom:2px}.row,.row+.row{flex-wrap:nowrap;padding:3px 6px;gap:2px}.views button{min-width:0;padding:0 4px}.views{flex:1;flex-wrap:nowrap}#seek{order:0;flex:1}time{order:0}button,select{height:31px}#lines svg{display:none}}
+</style>
+</head>
+<body>
+<main>
+<div id="stage" tabindex="0" role="img" aria-label="A rotating plate with three through-holes, a rear step and a tapered end. Drag or use the arrow keys to rotate. Press Space to pause or play." title="Drag to rotate · Space to play or pause"></div>
+<div id="panel">
+<div class="row">
+<button id="play" data-state="playing" title="Play or pause (Space)"><svg viewBox="0 0 20 20"><path class="start" d="M4 2L18 10 4 18Z"/><path class="stop" d="M4 2H8V18H4ZM12 2H16V18H12Z"/></svg><span>Pause</span></button>
+<button class="tool" id="restart" title="Restart rotation" aria-label="Restart rotation"><svg viewBox="0 0 24 24"><path d="M3 5v6h6M3 11a9 9 0 1 1 2 7"/></svg></button>
+<input type="range" id="seek" min="0" max="24" step="0.01" value="0" aria-label="Animation time">
+<time id="clock">0:00 / 0:24</time>
+<select id="speed" title="Playback speed" aria-label="Playback speed"><option value=".25">0.25×</option><option value=".5">0.5×</option><option selected value="1">1×</option><option value="1.5">1.5×</option><option value="2">2×</option></select>
+<span class="sep"></span>
+<section aria-label="Zoom">
+<button class="tool" id="out" title="Zoom out" aria-label="Zoom out"><svg viewBox="0 0 24 24"><path d="M5 12H19"/></svg></button>
+<button class="tool" id="fit" title="Fit model" aria-label="Fit model"><svg viewBox="0 0 24 24"><path d="M3 8V3H8M16 3H21V8M21 16V21H16M8 21H3V16"/><rect x="7" y="9" width="10" height="6" rx="1"/></svg></button>
+<button class="tool" id="in" title="Zoom in" aria-label="Zoom in"><svg viewBox="0 0 24 24"><path d="M5 12H19M12 5V19"/></svg></button>
+</section>
+<button class="tool" id="full" title="Full screen" aria-label="Full screen"><svg viewBox="0 0 24 24"><path d="M8 3H3V8M16 3H21V8M21 16V21H16M3 16V21H8M3 3L9 9M21 3L15 9M3 21L9 15M21 21L15 15"/></svg></button>
+</div>
+<div class="row">
+<nav class="views" aria-label="Model views">
+<button data-pose="28,32">3D</button><button data-pose="0,90">Top</button><button data-pose="0,0">Front</button><button data-pose="90,0">Right</button><button data-pose="180,0">Rear</button><button data-pose="-90,0">Left</button><button data-pose="0,-90">Bottom</button>
+</nav>
+<span class="sep"></span>
+<button id="lines" title="Show hidden lines and centrelines in the top and front views" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M2 6H22M2 12H6M10 12H14M18 12H22M2 18H8M11 18H13M16 18H22"/></svg>Drawing lines</button>
+</div>
+</div>
+</main>
+<script>
+const D=Math.PI/180, C=Math.cos, S=Math.sin, max=Math.max, min=Math.min;
+const clamp=(v,l,h)=>max(l,min(v,h)), ease=x=>x*x*(3-2*x);
+const mix=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*t);
+const rgb=s=>s.match(/../g).map(x=>parseInt(x,16));
+const paint=(c,m=1)=>'#'+c.map(x=>clamp(Math.round(x*m),0,255).toString(16).padStart(2,'0')).join('');
+const ink='#182f43', front=rgb('f2c84c'), back=rgb('e5a366'), end=rgb('9ab955'),left=rgb('52aaa4'), slope=rgb('c5a4d7'),topFace=rgb('88b8e4'), underside=rgb('8d98a7');
+const edges=[], outline=[], bores=[25,75,125];
+function edge(points,col,finish=col,order=4){
+  edges.push({points,col,finish,order});
+  outline.push(...points.slice(0,-1));
+}
+function arc(cx,cy,a,b,c1,c2){
+  edge(Array.from({length:65},(_,i)=>{const v=(a+(b-a)*i/64)*D;return [cx+10*C(v),cy+10*S(v)]}),c1,c2);
+}
+const h=25-5*Math.sqrt(5), phi=Math.atan(2)/D;
+edge([[10,0],[125,0]],front);
+edge([[125,0],[145+10/Math.sqrt(5),h-20/Math.sqrt(5)]],slope);
+arc(145,h,-phi,0,slope,end);
+edge([[155,h],[155,60-h]],end);
+arc(145,60-h,0,phi,end,slope);
+edge([[145+10/Math.sqrt(5),60-h+20/Math.sqrt(5)],[125,60]],slope);
+edge([[125,60],[75,60]],back,back,1);
+edge([[75,60],[75,70]],end,end,0);
+edge([[75,70],[10,70]],back,back,2);
+arc(10,60,90,180,back,left);
+edge([[0,60],[0,10]],left);
+arc(10,10,180,270,left,front);
+edges.sort((a,b)=>a.order-b.order);
+const duration=24;
+function pose(t){
+  const keys=[[0,28,32],[1,28,32],[4,0,90],[5.5,0,90],[8.4,0,0],[9.6,0,0],[13.9,133,31],[15,133,31],[18.8,234,26],[22,330,-34],[24,388,32]];
+  t=clamp(t,0,24);
+  let i=1;while(i<keys.length-1&&t>keys[i][0])i++;
+  let a=keys[i-1], b=keys[i], f=(t-a[0])/(b[0]-a[0]);
+  function v(j,k){if(j<8||j>=keys.length-1)return 0;return k===1?29:0}
+  return [1,2].map(k=>a[k]+(b[k]-a[k])*ease(f)+(b[0]-a[0])*f*(1-f)*((1-f)*v(i-1,k)-f*v(i,k)));
+}
+function render(az,el,lines=false,zoom=1,aspect=16/9){
+  const width=1920,height=width/aspect, a=az*D,b=el*D, ca=C(a),sa=S(a),sb=S(b),cb=C(b),z=sb>=0?45:0;
+  const XY=([x,y],Z)=>[x*ca+y*sa,(x*sa-y*ca)*sb-Z*cb];
+  let x0=Infinity,x1=-Infinity,y0=Infinity,y1=-Infinity;
+  for(let p of outline)for(let q of [0,45]){
+    let [x,y]=XY(p,q); x0=min(x0,x);x1=max(x1,x);y0=min(y0,y);y1=max(y1,y);
+  }
+  const k=min(10.5,1640/(x1-x0),height*.79/(y1-y0))*zoom;
+  const P=(p,q)=>{let [x,y]=XY(p,q);return [width/2+k*(x-(x0+x1)/2),height/2+k*(y-(y0+y1)/2)]};
+  let defs='',content='',uid=0;
+  const f=x=>Number(x.toFixed(3)),pt=p=>p.map(f).join(','),path=ps=>'M'+ps.map(pt).join('L');
+  const stroke=3.7,style='stroke-linejoin="round" stroke-linecap="round"';
+  const draw=(d,fill='none',w=stroke,extra='')=>content+='<path d="'+d+'" fill="'+fill+'" stroke="'+(w?ink:'none')+'" stroke-width="'+w+'" '+extra+'/>';
+  function grad(p,q,stops){
+    const id='g'+uid++;
+    defs+='<linearGradient gradientUnits="userSpaceOnUse" id="'+id+'" x1="'+f(p[0])+'" y1="'+f(p[1])+'" x2="'+f(q[0])+'" y2="'+f(q[1])+'">'+stops.map(([s,c])=>'<stop offset="'+f(s)+'" stop-color="'+c+'"/>').join('')+'</linearGradient>';
+    return 'url(#'+id+')';
+  }
+  const vert=(x,y)=>path([P([x,y],0),P([x,y],45)]);
+  if(cb>1e-6)for(const {points:ps,col,finish} of edges){
+    let l=-1,r=-1;
+    for(let i=0;i<ps.length-1;i++){
+      let dx=(ps[i+1][0]-ps[i][0])*ca+(ps[i+1][1]-ps[i][1])*sa;
+      if(dx>1e-8){if(l<0)l=i;r=i+1;}
+    }
+    if(l<0)continue;
+    let pts=ps.slice(l,r+1), up=pts.map(p=>P(p,45)), down=pts.map(p=>P(p,0)).reverse();
+    let A=up[0],B=up.at(-1),w=B[0]-A[0];
+    if(w<.001)continue;
+    let color;
+    if(ps.length>2){
+      let stops=up.map((q,j)=>{
+        let t=(l+j)/(ps.length-1);
+        let ratio=ease(clamp((t-.18)/.64,0,1)), c=mix(col,finish,ratio);
+        const m=ps[max(0,l+j-1)],n=ps[min(ps.length-1,l+j+1)],dx=n[0]-m[0],dy=n[1]-m[1];
+        let facing=(ca*dx+sa*dy)/Math.hypot(dx,dy), side=(dy*ca-dx*sa)/Math.hypot(dx,dy);
+        return [(q[0]-A[0])/w,paint(c,.83+.166*facing-.055*side+.052*Math.exp(-Math.pow((side+.4)*5,2)))];
+      });
+      color=grad(A,[B[0],A[1]],stops);
+    }else{
+      let dx=ps[1][0]-ps[0][0],dy=ps[1][1]-ps[0][1];
+      let face=(ca*dx+sa*dy)/Math.hypot(dx,dy),side=(dy*ca-dx*sa)/Math.hypot(dx,dy);
+      const m=.88+.12*face-.045*side;
+      color=grad([0,min(A[1],B[1])],[0,max(down[0][1],down.at(-1)[1])],[[0,paint(col,m+.04)],[1,paint(col,m-.045)]]);
+    }
+    content+='<path d="'+path(up.concat(down))+'Z" fill="'+color+'" stroke="'+color+'" stroke-width="1.15"/>';
+    draw(path(up)+path(down));
+    for(let j of [l,r]){
+      let [x,y]=ps[j],isCorner=(Math.abs(x-125)<1e-6||x===75);
+      if(isCorner||j>0&&j<ps.length-1)draw(vert(x,y));
+      else if(ps.length>2){
+        let d=ps[j?j-1:1],len=Math.hypot(x-d[0],y-d[1]);
+        if(Math.abs((x-d[0])*ca+(y-d[1])*sa)/len<.022)draw(vert(x,y));
+      }
+    }
+  }
+  if(Math.abs(sb)>1e-6){
+    let c=z?topFace:underside;
+    let surface=grad([140,height*.05],[1550,height*.92],[[0,paint(c,1.09)],[.56,paint(c,1.01)],[1,paint(c,.94)]]);
+    draw(path(outline.map(p=>P(p,z)))+'Z',surface);
+    for(let x of bores){
+      let [u,v]=P([x,30],z),R=k*15,H=Math.abs(sb)*R, delta=45*cb*k*(z?1:-1);
+      let ellipse=y=>'cx="'+f(u)+'" cy="'+f(y)+'" rx="'+f(R)+'" ry="'+f(H)+'"';
+      const id='b'+uid++;
+      defs+='<clipPath id="'+id+'"><ellipse '+ellipse(v)+'/></clipPath>';
+      let wall=grad([u-R,0],[u+R,0],[[0,'#745793'],[.12,'#9270ad'],[.38,'#b394cb'],[.65,'#c5a4d7'],[.86,'#ae8abe'],[1,'#795c95']]);
+      let depth=grad([0,v-Math.sign(delta||1)*H],[0,v+Math.sign(delta||1)*H],[[0,'#ffffff'],[1,'#231535']]);
+      content+='<g clip-path="url(#'+id+')"><ellipse '+ellipse(v)+' fill="'+wall+'"/><ellipse '+ellipse(v)+' fill="'+depth+'" opacity=".13"/>';
+      if(Math.abs(delta)<2*H+stroke)content+='<ellipse '+ellipse(v+delta)+' fill="white" stroke="'+ink+'" stroke-width="'+stroke+'"/>';
+      content+='</g><ellipse '+ellipse(v)+' fill="none" stroke="'+ink+'" stroke-width="'+stroke+'"/>';
+    }
+  }
+  if(lines&&Math.abs(sa)<1e-6&&ca>0){
+    if(Math.abs(sb)<1e-6){
+      for(let x of [10,40,60,75,90,110,140])draw(vert(x,0),'none',2.9,'stroke-dasharray="'+k*8.2+' '+k*4.07+'" stroke-linecap="butt"');
+      draw(path([P([25,0],-7),P([25,0],52)]),'none',1.9,'stroke-dasharray="'+[13,3,3,3,15,3,3,3,13].map(n=>n*k).join(' ')+'"');
+    }else if(sb>.99999){
+      for(let x of bores)for(let [dx,dy] of [[21,0],[0,21]])draw(path([P([x-dx,30-dy],45),P([x+dx,30+dy],45)]),'none',1.9,'stroke-dasharray="'+[16,2.5,5,2.5,16].map(n=>n*k).join(' ')+'"');
+    }
+  }
+  return '<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="'+f(height)+'" viewBox="0 0 1920 '+f(height)+'"><defs>'+defs+'</defs><rect width="100%" height="100%" fill="white"/><g '+style+'>'+content+'</g></svg>';
+}
+const $=id=>document.getElementById(id);
+const stage=$('stage'), play=$('play'), seek=$('seek'), buttons=Array.from(document.querySelectorAll('[data-pose]'));
+let t=0,view=pose(t),running=true,scale=1,showLines=false,drag=null,transition=null,prev=0,last='',manual=false;
+function update(){
+ const ratio=stage.clientWidth/max(1,stage.clientHeight);
+ const key=[...view,scale,showLines,ratio].join(',');
+ if(key!==last){
+  stage.innerHTML=render(...view,showLines,scale,ratio);last=key;
+  for(const btn of buttons){
+    const [a,b]=btn.dataset.pose.split(',').map(Number);
+    btn.setAttribute('aria-pressed',Math.abs((view[0]-a)%360)<.001&&Math.abs(view[1]-b)<.001?'true':'false');
+  }
+ }
+ seek.value=t;
+ $('clock').textContent='0:'+String(Math.floor(t)).padStart(2,'0')+' / 0:24';
+ $('out').disabled=scale<=.5;$('in').disabled=scale>=2;
+}
+function setRunning(on){
+ running=on;
+ play.dataset.state=on?'playing':'paused';play.setAttribute('aria-label',on?'Pause':'Play');
+ play.querySelector('span').textContent=on?'Pause':'Play';
+ transition=null;prev=performance.now();
+}
+function moveTo(dest){
+ const dx=((dest[0]-view[0])%360+540)%360-180;
+ transition={from:view.slice(),to:[view[0]+dx,dest[1]],target:dest,start:performance.now(),ms:280+Math.abs(dx)*2.5};
+}
+function toggle(){
+ setRunning(!running);
+ if(running&&manual){moveTo(pose(t));manual=false}
+}
+function frame(now){
+ let dt=clamp((now-prev)*.001,0,.08);prev=now;
+ if(transition){
+  let q=clamp((now-transition.start)/transition.ms,0,1);
+  view=mix(transition.from,transition.to,ease(q));
+  if(q>=1){view=transition.target;transition=null}
+  update();
+ }else if(running){
+  t=(t+dt*Number($('speed').value))%duration;view=pose(t);update();
+ }
+ requestAnimationFrame(frame);
+}
+play.onclick=toggle;
+$('restart').onclick=()=>{setRunning(true);scale=1;t=0;view=pose(0);manual=false;update()};
+seek.oninput=()=>{setRunning(false);t=Number(seek.value);manual=false;view=pose(t);update()};
+function preset(btn){
+ setRunning(false);manual=true;scale=1;
+ let p=btn.dataset.pose.split(',').map(Number);
+ if(p[0]===0&&p[1]===90)t=4.5;
+ if(p[0]===0&&p[1]===0)t=8.8;
+ if(p[0]===28)t=0;
+ moveTo(p);
+}
+for(let b of buttons)b.onclick=()=>preset(b);
+$('lines').onclick=()=>{
+ showLines=!showLines;$('lines').setAttribute('aria-pressed',String(showLines));
+ if(showLines){
+  const [a,b]=transition?.target||view;
+  preset(buttons[Math.abs(a%360)<.001&&Math.abs(b-90)<.001?1:2]);
+ }
+ update();
+};
+function zoomTo(s){scale=clamp(s,.5,2);update()}
+$('fit').onclick=()=>zoomTo(1);$('in').onclick=()=>zoomTo(scale*1.15);$('out').onclick=()=>zoomTo(scale/1.15);
+stage.onwheel=e=>{e.preventDefault();zoomTo(scale*Math.exp(-e.deltaY*.001))};
+stage.onpointerdown=e=>{
+ if(drag||e.button!==0)return;
+ stage.setPointerCapture(e.pointerId);setRunning(false);manual=true;
+ drag=[e.clientX,e.clientY,...view,e.pointerId];
+};
+stage.onpointermove=e=>{
+ if(!drag||drag[4]!==e.pointerId)return;
+ let [x,y,a,b]=drag;
+ view=[a-(e.clientX-x)*280/stage.clientWidth,clamp(b+(e.clientY-y)*160/stage.clientHeight,-90,90)];update();
+};
+stage.onlostpointercapture=stage.onpointercancel=()=>{drag=null};
+document.addEventListener('keydown',e=>{
+ if(e.target.matches('button,select,input'))return;
+ if(e.code==='Space'){e.preventDefault();toggle()}
+ if(e.key.startsWith('Arrow')){
+  e.preventDefault();setRunning(false);manual=true;
+  view=[view[0]+(e.key==='ArrowRight'?5:e.key==='ArrowLeft'?-5:0),clamp(view[1]+(e.key==='ArrowUp'?5:e.key==='ArrowDown'?-5:0),-90,90)];update();
+ }
+});
+const root=document.documentElement;
+if(!root.requestFullscreen&&!root.webkitRequestFullscreen)$('full').hidden=true;
+$('full').onclick=async()=>{
+ if(document.fullscreenElement||document.webkitFullscreenElement)await (document.exitFullscreen||document.webkitExitFullscreen).call(document);
+ else await (root.requestFullscreen||root.webkitRequestFullscreen).call(root);
+};
+window.addEventListener('resize',update);
+if(window.ResizeObserver)new ResizeObserver(update).observe(stage);
+setRunning(!window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+update();requestAnimationFrame(frame);
+</script></body></html>

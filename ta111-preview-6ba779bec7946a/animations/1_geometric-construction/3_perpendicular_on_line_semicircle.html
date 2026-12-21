@@ -1,0 +1,33 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Perpendicular construction – semicircle method</title><style>
+body{font:18px Arial,sans-serif;color:#172536;background:#f5f7fa;margin:0}
+main{max-width:1050px;margin:24px auto;padding:25px;background:white;border-radius:12px}
+h1{font-size:30px;margin:0 0 8px}p{line-height:1.5}svg{width:100%;height:auto;display:block}
+button,select{font:inherit;padding:10px 17px;border:1px solid #b8c4d0;border-radius:6px;background:white;cursor:pointer}
+button:first-child{background:#173b60;color:white} .controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center}input{flex:1;min-width:120px}#desc{min-height:54px}svg text{font:22px Arial;fill:#172536}svg .small{font:17px Arial}
+</style></head><body><main><h1>Construct a perpendicular at a point on a line – semicircle method</h1><p id="desc"></p><svg viewBox="0 0 960 510" id="drawing" role="img" aria-label="Animated perpendicular construction"></svg><div class="controls"><button id="play">Play</button><button id="prev">Previous</button><button id="next">Next</button><button id="reset">Reset</button><input id="seek" type="range" min="0" max="4" step="0.001" value="0"><select id="speed"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select><button onclick="document.documentElement.requestFullscreen?.()">Full screen</button></div><p id="counter"></p></main><script>
+const svg=document.querySelector('svg'),seek=document.querySelector('#seek'),play=document.querySelector('#play');let t=0,running=false,last=0;
+const P=[430,320],O=[560,245],Ay=320;const r=Math.hypot(P[0]-O[0],P[1]-O[1]);const dx=Math.sqrt(r*r-(Ay-O[1])*(Ay-O[1])); const A=[O[0]+dx,Ay],Q=[O[0]-dx,Ay-2*(Ay-O[1])];
+const descriptions=['Given point P on the line CD.', 'Choose a convenient centre O and radius OP. Draw an arc cutting CD again at A.', 'Continue the same arc slightly beyond a semicircle.', 'Join A to O and extend AO to meet the arc again at Q.', 'Join P and Q. PQ is the required perpendicular.']; const clamp=x=>Math.max(0,Math.min(1,x));
+function line(a,b,c='#172536',w=2,d=''){return `<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="${c}" stroke-width="${w}" stroke-dasharray="${d}"/>`}
+function label(x,y,s,cls=''){return `<text x="${x}" y="${y}" class="${cls}">${s}</text>`}
+function point(a,s,dx=10,dy=-12){return `<circle cx="${a[0]}" cy="${a[1]}" r="4.5" fill="#172536"/>`+label(a[0]+dx,a[1]+dy,s)}
+function polar(c,r,a){return [c[0]+r*Math.cos(a),c[1]+r*Math.sin(a)]}
+function arc(c,r,a,b,f,color){let p=polar(c,r,a),q=polar(c,r,a+(b-a)*f); let large=Math.abs((b-a)*f)>Math.PI?1:0; return f>0?`<path d="M ${p.join(' ')} A ${r} ${r} 0 ${large} ${b>a?1:0} ${q.join(' ')}" fill="none" stroke="${color}" stroke-width="2.5" stroke-linecap="round"/>`:''}
+function render(){let s=Math.min(4,Math.ceil(t)),f1=clamp(t),f2=clamp(t-1),f3=clamp(t-2),f4=clamp(t-3); let h='';
+h+=line([120,320],[860,320])+label(104,348,'C')+label(860,348,'D')+point(P,'P',-8,28);
+h+=point(O,'O',12,-10);
+const start=Math.atan2(P[1]-O[1],P[0]-O[0]); const end=Math.atan2(A[1]-O[1],A[0]-O[0]);
+h+=arc(O,r,start,end,f1,'#2563a6');
+if(f1>0&&f1<1){let tip=polar(O,r,start+(end-start)*f1); h+=line(O,tip,'#2563a6',1.5,'7 5')+label((O[0]+tip[0])/2+5,(O[1]+tip[1])/2-6,'r','small');}
+if(f1>=1){h+=point(A,'A',10,28)+line(O,P,'#2563a6',1.5,'7 5')+label((O[0]+P[0])/2-20,(O[1]+P[1])/2+3,'r','small');}
+const fullEnd = Math.atan2(Q[1]-O[1],Q[0]-O[0]);
+h+=arc(O,r,end,fullEnd,f2,'#2563a6');
+if(f2>0&&f2<1){let tip=polar(O,r,end+(fullEnd-end)*f2); h+=line(O,tip,'#2563a6',1.5,'7 5');}
+if(f2>=1){h+=point(Q,'Q',-18,-12);}
+if(f3>0){let e=[A[0]+(Q[0]-A[0])*f3,A[1]+(Q[1]-A[1])*f3]; h+=line(A,e,'#25836a',2.5); if(f3>.18) h+=label((A[0]+O[0])/2+8,(A[1]+O[1])/2-8,'O');}
+if(f4>0){let e=[P[0]+(Q[0]-P[0])*f4,P[1]+(Q[1]-P[1])*f4]; h+=line(P,e,'#d12f35',3.5);}
+if(t>=4){h+=`<path d="M430 303 H447 V320" fill="none" stroke="#d12f35" stroke-width="2"/>`+label(640,210,'PQ ⟂ CD');}
+svg.innerHTML=h; seek.value=t; document.querySelector('#desc').textContent=descriptions[s]; document.querySelector('#counter').textContent=s===0?'Given geometry':`Step ${s} of 4`; play.textContent=running?'Pause':'Play';}
+function tick(now){if(running){if(last)t=Math.min(4,t+(now-last)/3300*Number(document.querySelector('#speed').value));if(t>=4)running=false;render()}last=now;requestAnimationFrame(tick)}
+play.onclick=()=>{if(t>=4)t=0;running=!running;render()}; document.querySelector('#prev').onclick=()=>{running=false;t=Math.max(0,Math.ceil(t)-1);render()}; document.querySelector('#next').onclick=()=>{running=false;t=Math.min(4,Math.floor(t)+1);render()}; document.querySelector('#reset').onclick=()=>{running=false;t=0;render()}; seek.oninput=()=>{running=false;t=Number(seek.value);render()}; render(); requestAnimationFrame(tick);
+</script></body></html>

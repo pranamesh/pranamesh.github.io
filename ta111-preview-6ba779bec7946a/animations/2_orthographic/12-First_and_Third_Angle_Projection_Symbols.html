@@ -1,0 +1,655 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>First-angle and third-angle projection symbols | TA111 Engineering Graphics</title>
+<style>
+:root{--ink:#192d44;--muted:#455f7e;--border:#d6e1ec;--main:#20539e;--front:#315db7;--top:#007b74;--font:Arial,Helvetica,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;font:16px var(--font);color:var(--ink);background:#eff4f9}
+h1,h2,h3,p{margin:0}
+button,input,select{font:inherit;color:inherit;accent-color:var(--main);cursor:pointer}
+button,select{background:white;border:1px solid #ccdaea;border-radius:9px;font-weight:600}
+button{display:inline-flex;align-items:center;justify-content:center;gap:7px;white-space:nowrap;padding:0}
+button:hover:enabled,select:hover{background:#e8f0fb}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #6999d7;outline-offset:2px}
+button:disabled{opacity:.38;cursor:default}
+button svg,.ico{width:21px;height:21px;flex:none;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round}
+svg text{font-family:var(--font);user-select:none}
+.shell{width:100%;height:100vh;height:100dvh;min-height:575px;max-width:2300px;padding:0 clamp(10px,1.5vw,30px) clamp(9px,1.6vh,20px);margin:auto;display:flex;flex-direction:column}
+.mast,.brand,.options,.options label{display:flex;align-items:center}
+.mast{gap:18px;flex:none;min-height:clamp(72px,10.7vh,116px);padding:8px 1px}
+.logo{width:clamp(42px,3.9vw,70px)}
+.brand{gap:12px;margin-right:auto}
+.course,.count{color:var(--muted);font-size:clamp(10px,.86vw,16px);letter-spacing:1.4px;text-transform:uppercase;font-weight:bold}
+h1{font-size:clamp(21px,1.97vw,39px);letter-spacing:-.03em;margin-top:4px}
+.options{gap:clamp(12px,1.5vw,28px);color:var(--muted);font-weight:600;font-size:clamp(14px,1.06vw,21px)}
+.options label{gap:7px;cursor:pointer;white-space:nowrap}
+.options input{margin:0;width:1.07em;height:1.07em}
+#full{height:clamp(39px,5.5vh,56px);aspect-ratio:1}
+#jump{height:clamp(39px,5.5vh,56px);padding:0 10px;font-size:clamp(14px,1.06vw,21px);color:var(--main);max-width:34vw}
+.board{flex:1;min-height:0;display:flex;flex-direction:column;background:white;border-radius:16px;border:1px solid var(--border);overflow:hidden;box-shadow:0 3px 14px #244d790c}
+.compare{display:grid;grid-template-columns:1fr 1fr;flex:1;min-height:0}
+.method{display:flex;flex-direction:column;min-width:0;min-height:0}
+.method+.method{position:relative}
+.method+.method:after{content:'';position:absolute;inset:0 auto 0 0;border-left:1px solid #c7d6e7;pointer-events:none}
+.methodHead{display:flex;flex-direction:column;align-items:center;gap:clamp(8px,1.35vh,17px);padding:clamp(12px,2vh,25px) 0 clamp(10px,1.7vh,19px);background:#f8fafd;border-bottom:1px solid #e4ebf3}
+h2{font-size:clamp(22px,2vw,39px);line-height:1.1;letter-spacing:-.026em}
+.order{display:flex;align-items:center;justify-content:center;gap:clamp(8px,1.2vw,25px);font-weight:600;font-size:clamp(15px,1.24vw,25px)}
+.part{display:flex;gap:7px;align-items:center}
+.part svg{height:1.55em;width:1.82em}
+.seqArrow{width:1.35em;height:1.1em;color:#58718d}
+.plot{position:relative;min-height:0;flex:1}
+.plot>svg,.detail>svg{position:absolute;width:100%;height:100%;inset:0;display:block;overflow:hidden}
+.caption{flex:none;display:flex;align-items:center;gap:clamp(14px,1.6vw,30px);height:clamp(115px,17.8vh,211px);margin:0 4%;border-top:1px solid #dae5f0}
+.detail{position:relative;align-self:stretch;width:34%;flex:none}
+.caption p{font-size:clamp(16px,1.31vw,27px);line-height:1.4;color:#344e6b;text-wrap:pretty}
+.caption b{color:#183e71}
+.caption .front{color:var(--front)}
+.caption .top{color:var(--top)}
+.caption strong{display:block;margin-bottom:.28em;font-size:1.06em;color:var(--ink)}
+.final .detail{display:none}
+.final .caption{justify-content:center;text-align:center;height:clamp(85px,12vh,136px)}
+.final .caption p{font-size:clamp(17px,1.4vw,28px)}
+.final .caption strong{margin-bottom:.12em}
+body.present .shell{padding:0;max-width:none}
+body.present .board{border-radius:0}
+body.present .mast{padding:7px 16px;min-height:0}
+body.present .course,body.present .logo{display:none}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;background:none;height:26px;padding:0;margin:0;cursor:pointer;--fill:var(--main);--pct:0%;--track:linear-gradient(to right,var(--fill) 0 var(--pct),#d6e1ef var(--pct) 100%);accent-color:var(--fill)}
+input[type=range]::-webkit-slider-runnable-track{height:5px;background:var(--track);border-radius:6px}
+input[type=range]::-moz-range-track{height:5px;background:var(--track);border-radius:6px}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;border:2px solid #fff;height:18px;width:18px;margin-top:-6.5px;box-shadow:0 0 0 1px #45689948,0 1px 4px #192f5333;border-radius:50%;background:var(--fill)}
+input[type=range]::-moz-range-thumb{border:2px solid #fff;height:14px;width:14px;box-shadow:0 0 0 1px #45689948,0 1px 4px #192f5333;border-radius:50%;background:var(--fill)}
+input[type=range]:hover{filter:brightness(.93)}
+
+.transport{display:flex;align-items:center;gap:clamp(9px,1.1vw,22px);padding:clamp(11px,1.85vh,21px) clamp(14px,1.85vw,34px);border-top:1px solid #dce4ee;flex:none;background:white}
+.transport button,.transport select{height:clamp(39px,5.35vh,57px);padding:0 clamp(13px,1.12vw,20px);font-size:clamp(14px,1.05vw,19px);border:1px solid #d4dfeb;background:white}
+.transport select{border-radius:9px;font-weight:600;cursor:pointer;padding-left:11px;padding-right:4px;min-width:73px}
+.transport button.only{width:clamp(39px,5.35vh,57px);padding:0}
+.transport #play{color:white;background:var(--main);border-color:var(--main);min-width:clamp(113px,8.9vw,155px)}
+.transport #play:hover{background:#103d83}
+#play svg{width:17px;height:17px;fill:currentColor;stroke:none}
+.track{flex:1;min-width:60px;position:relative;display:flex;align-items:center;margin:0 4px}
+.track input{position:relative;z-index:1}
+.track .ticks{position:absolute;inset:calc(50% - 2.5px) 8px auto 9px;height:5px;pointer-events:none;z-index:2}
+.tick{position:absolute;top:0;background:white;width:2px;height:5px;opacity:.95;transform:translateX(-1px)}
+#full svg{width:21px;height:21px}
+#replay{color:#425c7a}
+.srOnly{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+@media(max-height:690px){
+ .mast{min-height:58px}.course{font-size:10px}h1{font-size:21px}.logo{width:38px}
+ .methodHead{padding:9px 0;gap:6px}h2{font-size:22px}.order{font-size:15px}
+ .caption{height:102px}.caption p,.final .caption p{font-size:16px}.final .caption{height:78px}
+ .transport{padding-top:8px;padding-bottom:8px}
+}
+@media(max-width:960px){
+ .mast{gap:10px}.logo{display:none}.options{gap:10px;font-size:13px}.course{font-size:9px;letter-spacing:.8px}
+ .transport{gap:6px;padding-left:9px;padding-right:9px}.transport button{padding:0 9px}
+ .order{font-size:14px;gap:8px}.part{gap:4px}.caption{gap:10px;margin:0 3%}.caption p{font-size:15px}
+ .caption .detail{width:36%}.caption strong{font-size:1em}
+}
+@media(max-width:770px){
+ .options{flex-direction:column;gap:4px;align-items:start}.mast{gap:8px}
+ .order{font-size:13px;gap:6px}.transport #play{min-width:91px}.transport{gap:5px}
+ #next span,#prev span{display:none}
+ .caption p,.final .caption p{font-size:14px}.caption{height:128px}.part svg{height:1.2em;width:1.32em}
+}
+@media(max-width:659px){
+ .shell{padding:0 5px 5px;min-height:580px}.mast{display:grid;grid-template-columns:1fr auto;gap:7px 5px;padding:8px 3px}
+ .brand{grid-column:1}.options{grid-column:1;grid-row:2;flex-direction:row;font-size:11px}
+ #full{grid-column:2;grid-row:1;justify-self:end;height:32px}#jump{grid-row:2;grid-column:2;max-width:41vw;width:100%;height:31px;font-size:12px;padding:0 3px}
+ h1{font-size:18px}.course{font-size:9px;letter-spacing:.8px}
+ .methodHead{gap:10px;padding:14px 0 10px}h2{font-size:clamp(13px,4vw,20px);letter-spacing:-.04em}
+ .order{font-size:clamp(10px,2.7vw,14px);gap:3px}.part{flex-direction:column;gap:2px}.part svg{height:1.6em;width:2em}.seqArrow{width:1em}
+ .caption{flex-direction:column;gap:0;height:clamp(160px,25vh,222px);text-align:center;padding:0 3px 7px}
+ .caption .detail{width:100%;max-height:116px;min-height:55px;flex:1}
+ .caption p,.final .caption p{font-size:clamp(12px,3.4vw,16px);line-height:1.26;text-wrap:balance}.caption strong{margin-bottom:.16em}
+ .final .caption{height:100px}
+ .transport{display:grid;grid-template-columns:auto auto 1fr auto auto auto;gap:4px;padding:4px 6px 7px}
+ .track{grid-row:1;grid-column:1/-1}.transport button,.transport select{height:35px;padding:0 5px;font-size:12px}
+ .transport button.only{width:32px}.transport #play{min-width:70px}.transport select{min-width:46px;padding:0 1px}
+ .board{border-radius:11px}
+}
+:root{--side:#8543a6}
+[hidden]{display:none!important}
+.caption .side{color:var(--side)}
+
+
+
+
+#jump{min-width:0}
+#heading{line-height:1.12}
+.brand{min-width:0}
+.options{flex:none}
+#full{flex:none}
+.transport button,#speed{flex:none}
+#pair.final .caption{height:clamp(73px,11.8vh,130px)}
+.final .caption p{line-height:1.32}
+.final .caption strong{margin-bottom:.2em}
+@media(max-width:1050px){.mast{gap:10px}.brand .logo{display:none}#jump{max-width:28vw}.caption{margin:0 2.7%;gap:10px}.caption p{font-size:clamp(14px,1.55vw,17px)}}
+@media(max-width:890px){.transport #prev span,.transport #next span{display:none}#jump{font-size:13px;padding-inline:5px;max-width:29vw}.methodHead{padding:11px 0;gap:7px}.caption{height:131px}.final .caption p{font-size:15px}}
+@media(max-width:659px){
+ .mast{grid-template-columns:minmax(0,1fr) auto}
+ .brand{grid-column:1/-1;grid-row:1;margin-right:34px}
+ .options{grid-column:1;grid-row:2;font-size:clamp(10px,2.7vw,12px);gap:7px}
+ .options label{gap:3px}
+ #jump{width:43vw;max-width:43vw;grid-column:2;grid-row:2;font-size:clamp(10px,2.76vw,13px);padding-inline:3px}
+ .transport{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:3px;padding-inline:6px}
+ .track{order:-1;flex:1 0 96%}
+ .transport #play{min-width:67px}
+ .transport button.only{width:30px}
+
+ .caption{height:clamp(164px,24vh,211px);gap:2px}
+ .caption p,.final .caption p{font-size:clamp(12px,3.2vw,16px);line-height:1.23}
+ .caption .detail{width:100%}
+ .final .caption{margin:0 3%}
+ #pair.final .caption{height:clamp(89px,14vh,140px)}
+ .order{gap:clamp(2px,1.12vw,7px)}
+}
+@media(max-width:392px){.transport button{padding-inline:4px}.transport select{min-width:43px;width:45px}.transport button.only{width:27px}.transport #play{min-width:62px;gap:3px}}
+@media(max-width:354px){#app:has(.final) #replay{display:none}.options{gap:4px}#jump{width:42vw}}
+@media(max-height:510px) and (min-width:660px){
+ .shell{min-height:330px;padding:0 5px 3px}.mast{min-height:40px;padding:3px 4px}.course,.logo{display:none}h1{font-size:17px}
+ #jump,#full,.transport button,.transport select{height:31px;font-size:12px}
+ .options{flex-direction:row;font-size:11px;gap:6px}.options label{gap:4px}
+ .methodHead{gap:4px;padding:5px 1px}h2{font-size:16px}.order{font-size:11px}
+ .transport{padding:4px 8px}.transport button{padding-inline:7px}.transport #play{min-width:85px}.transport select{min-width:56px}
+ .caption{height:clamp(66px,20vh,94px);gap:6px;margin:0 2%}.caption .detail{width:31%}
+ .caption p,.final .caption p{font-size:clamp(11px,1.42vw,14px);line-height:1.21}
+ #pair.final .caption{height:clamp(45px,13.5vh,71px)}
+}
+
+:root{--ink:#000;--muted:#101010;--font:Arial,Helvetica,sans-serif}
+#jump,.caption p,.caption strong,.caption b,.caption .front,.caption .side,.caption .top,.options,#replay{color:#000}
+#pair.final .caption{height:clamp(82px,13vh,142px);margin:0 3%;padding:6px 0}
+#pair .caption p{font-size:clamp(16px,1.34vw,27px);line-height:1.31;text-wrap:balance}
+#pair .caption strong{font-size:1.08em}
+#pair .methodHead{background:#f7f9fc}
+#pair .plot svg{font-family:Arial,Helvetica,sans-serif}
+#pair .order{color:#000}
+#pair .plot{isolation:isolate}
+#jump{font-variant-numeric:tabular-nums}
+@media (max-width:1000px){#pair .caption p{font-size:clamp(14px,1.8vw,17px)}.mast h1{font-size:clamp(17px,2.3vw,21px)}}
+@media (max-width:659px){
+ .mast h1{font-size:clamp(16px,4vw,20px)}.mast .course{font-size:9px}.brand{margin-right:35px}
+ #pair.final .caption{height:clamp(106px,15.2vh,140px);padding:4px 0}
+ #pair .caption p{font-size:clamp(12px,3.15vw,16px)}
+ .transport{gap:3px}#jump{min-width:0}
+ #pair .methodHead{padding:13px 0 9px;gap:9px}
+}
+@media (max-width:600px) and (orientation:portrait){
+ .shell{min-height:650px}
+ #pair{grid-template-columns:minmax(0,1fr);grid-template-rows:1fr 1fr}
+ #pair .methodHead{padding:4px 0;gap:3px}
+ #pair .order{font-size:11px;gap:6px}
+ #pair .part{flex-direction:row;gap:4px}
+ #pair .part svg{width:20px;height:16px}
+ #pair h2{font-size:17px}
+ #pair.final .caption{height:58px;justify-content:center}
+ #pair .caption p{font-size:clamp(12px,3.25vw,15px);line-height:1.17}
+ #pair .caption strong{font-size:1em;display:block;margin-bottom:2px}
+ #pair .method+.method:after{border-left:0;inset:0 0 auto 0;border-top:1px solid #bccbdc}
+}
+@media(max-height:510px) and (min-width:660px){#pair.final .caption{height:clamp(55px,16vh,78px)}#pair .caption p{font-size:clamp(11px,1.47vw,14px)}.brand h1{font-size:16px}#jump{font-size:12px}.mast{gap:8px}}
+
+</style>
+</head>
+<body>
+<main id="app" class="shell">
+<header class="mast">
+<div class="brand">
+<svg class="logo" aria-hidden="true" viewBox="0 0 54 52" stroke-linejoin="round" stroke-width="1.65">
+      <path d="M12 3 42 13.5 42 49 12 38.5Z" fill="#b4d0f7" fill-opacity=".76" stroke="#3764af"/>
+      <path d="M2 26 22 15.5 52 26 32 36.5Z" fill="#67cfc3" fill-opacity=".55" stroke="#087f79"/>
+      <path d="M12 20.75 42 31.25" stroke="#192f53" stroke-width="2.4" stroke-linecap="round"/>
+    </svg>
+
+<div><div class="course">TA111 &nbsp; / &nbsp; Projection symbols</div><h1 id="heading" aria-live="polite"></h1></div>
+</div>
+<div class="options"><label><input type="checkbox" id="guides" checked>Projectors</label><label><input type="checkbox" id="labels" checked>View labels</label></div>
+<select id="jump" title="Go to a step" aria-label="Go to a step"></select>
+<button id="full" aria-label="Fullscreen"></button>
+</header>
+<section class="board">
+<div id="pair" class="compare final">
+<section class="method" aria-label="Third-angle projection">
+  <div class="methodHead"><h2>Third-angle projection</h2><div class="order" id="order3"></div></div>
+  <div class="plot" id="plot3"><svg id="scene3" role="img"></svg></div>
+  <div class="caption"><p id="note3"></p></div>
+</section>
+<section class="method" aria-label="First-angle projection">
+  <div class="methodHead"><h2>First-angle projection</h2><div class="order" id="order1"></div></div>
+  <div class="plot" id="plot1"><svg id="scene1" role="img"></svg></div>
+  <div class="caption"><p id="note1"></p></div>
+</section>
+
+</div>
+<footer class="transport" aria-label="Playback controls">
+   <button id="restart" class="only" title="Restart (Home)" aria-label="Restart"><svg viewBox="0 0 24 24"><path d="M4 4v6h6M4.4 10a8.3 8.3 0 1 1 .9 6"/></svg></button>
+   <button id="prev" title="Previous step (←)" aria-label="Previous step"><svg viewBox="0 0 24 24"><path d="m14.5 5-7 7 7 7"/></svg><span>Previous</span></button>
+   <button id="play" title="Play or pause (Space)"></button>
+   <button id="next" title="Next step (→)" aria-label="Next step"><span>Next step</span><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>
+   
+   <div class="track"><input type="range" id="timeline" min="0" max="2" value="0" step=".001" aria-label="Lesson timeline"><div id="ticks" class="ticks"></div></div>
+   <button id="replay" class="only" title="Replay this step (R)" aria-label="Replay this step"><svg viewBox="0 0 24 24"><path d="M8 7H3V2M3.8 7.1A9 9 0 1 1 3.1 14"/><path d="m10.2 8.7 5.2 3.4-5.2 3.3Z" fill="currentColor" stroke-width="1.3"/></svg></button>
+   <select id="speed" title="Playback speed" aria-label="Playback speed"><option value=".5">0.5×</option><option value=".75">0.75×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2">2×</option></select>
+ </footer>
+
+</section>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), PI=Math.PI, RAD=PI/180;
+
+const C={side:'#8543a6',ink:'#10171f',muted:'#536a86',front:'#315db7',top:'#007b74',eye:'#b33c30',
+ gold:'#f2c84e',purple:'#c7a1d6',blue:'#85b6e2',green:'#a0bd55',axis:'#293d56'};
+const clamp=(v,l=0,h=1)=>Math.min(h,Math.max(l,v));
+const mix=(a,b,t)=>a+(b-a)*t, between=(u,v,t)=>u.map((p,i)=>mix(p,v[i],t));
+const smooth=t=>(t=clamp(t),t*t*(3-2*t)), ramp=(x,a,b)=>smooth((x-a)/(b-a));
+const num=x=>+(x.toFixed(3)), pair=p=>num(p[0])+','+num(p[1]);
+function camera(az,el){
+  const a=az*RAD,e=el*RAD,ca=Math.cos(a),sa=Math.sin(a),ce=Math.cos(e),se=Math.sin(e);
+  return ([x,y,z])=>[ca*x+sa*y, se*(sa*x-ca*y)-ce*z];
+}
+function box(pts){
+ const x=pts.map(p=>p[0]),y=pts.map(p=>p[1]);
+ const x0=Math.min(...x),x1=Math.max(...x),y0=Math.min(...y),y1=Math.max(...y);
+ return {x0,x1,y0,y1,cx:(x0+x1)/2,cy:(y0+y1)/2,w:x1-x0,h:y1-y0};
+}
+function fit(cam,pts,w,h,left,right,up,low){
+  const b=box(pts.map(cam)),sc=Math.min((w-left-right)/b.w,(h-up-low)/b.h);
+  return {sc,x:left+(w-left-right)/2-b.cx*sc,y:up+(h-up-low)/2-b.cy*sc};
+}
+function transform(cam,q){
+ return p=>{const [x,y]=cam(p);return [q.x+q.sc*x,q.y+q.sc*y]};
+}
+function line(a,b,col=C.ink,lw=1.5,dash='',alpha=1){
+ return `<path d="M${pair(a)} L${pair(b)}" stroke="${col}" stroke-width="${lw}" fill="none" stroke-linecap="round" opacity="${alpha}"${dash?' stroke-dasharray="'+dash+'"':''}/>`;
+}
+function poly(pts,fill,stroke='none',sw=0,opacity=1){
+ return `<polygon points="${pts.map(pair).join(' ')}" fill="${fill}" fill-opacity="${opacity}" stroke="${stroke}" stroke-width="${sw}" stroke-linejoin="round"/>`;
+}
+function dot([x,y],r=3,col=C.ink,stroke='none',lw=0){
+ return `<circle cx="${num(x)}" cy="${num(y)}" r="${r}" fill="${col}" stroke="${stroke}" stroke-width="${lw}"/>`;
+}
+function txt([x,y],t,sz=16,col=C.ink,wt=600,anchor='middle',halo=0){
+ return `<text x="${num(x)}" y="${num(y+sz*.344)}" font-size="${num(sz)}" font-weight="${wt}" text-anchor="${anchor}" fill="${col}"${halo?' paint-order="stroke fill" stroke="white" stroke-linejoin="round" stroke-width="'+halo+'"':''}>${t}</text>`;
+}
+const group=(s,op=1,props='')=>op<=.00001?'':`<g opacity="${num(op)}" ${props}>${s}</g>`;
+const offset=([x,y],dx,dy)=>[x+dx,y+dy];
+function arrow(a,b,col,lw=2.5,size=11,dash=''){
+ const dx=b[0]-a[0],dy=b[1]-a[1],length=Math.hypot(dx,dy)||1,u=dx/length,v=dy/length;
+ const end=offset(b,-u*size,-v*size);
+ return line(a,offset(b,-u*size*.52,-v*size*.52),col,lw,dash)+poly([b,offset(end,-v*size*.45,u*size*.45),offset(end,-u*size*-.21,-v*size*-.21),offset(end,v*size*.45,-u*size*.45)],col,col,.7);
+}
+function eye([x,y],sz=16,col=C.eye){
+ return `<g transform="translate(${num(x)} ${num(y)}) scale(${sz/16})"><path d="M-16 0Q0-19.5 16 0Q0 19.5-16 0Z" fill="#fff" stroke="${col}" stroke-width="2.3"/><circle r="5.3" fill="${col}"/><circle cx="-1.7" cy="-1.7" r="1.35" fill="white"/></g>`;
+}
+function renderSvg(id,fn){
+ const svg=$(id),bounds=svg.getBoundingClientRect(),w=bounds.width,h=bounds.height;
+ if(w<12||h<12)return;
+ svg.setAttribute('viewBox',`0 0 ${w} ${h}`);
+ svg.innerHTML=fn(w,h);
+}
+const icons={
+ Observer:`<svg viewBox="0 0 48 40" aria-hidden="true">${eye([24,20],21)}</svg>`,
+ Plane:`<svg viewBox="0 0 48 40" aria-hidden="true"><path d="M9 2 39 9 39 38 9 31Z" stroke="#3867b7" stroke-width="2.1" fill="#d7e9fe" stroke-linejoin="round"/><path d="M19 5v28 M29 7v28 M10 12l28 7 M10 21l28 7" fill="none" stroke="#81a9e3"/></svg>`,
+ Object:'<svg viewBox="0 0 48 40" aria-hidden="true"><path d="M9 13L35 3C48 4 48 34 35 35L9 29Z" fill="#f4c460" stroke="#222" stroke-width="1.8"/><ellipse cx="9" cy="21" rx="6.5" ry="8" fill="#80d3c4" stroke="#222" stroke-width="1.8"/></svg>', 
+ arrow:'<svg class="ico seqArrow" viewBox="0 0 28 24" aria-hidden="true"><path d="M3 12h21m-7.5-7.5L24 12l-7.5 7.5" stroke-width="2.3"/></svg>',
+ full:'<svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg>',
+ small:'<svg viewBox="0 0 24 24"><path d="M9 3v6H3m18 0h-6V3M3 15h6v6m6 0v-6h6"/></svg>',
+ play:'<svg viewBox="0 0 20 20"><path d="M4 2.8q0-1.3 1.4-.55l12 7.1q1 .65 0 1.3l-12 7.1Q4 18.5 4 17.2Z"/></svg>',
+ pause:'<svg viewBox="0 0 20 20"><rect x="4" y="2.5" rx="1.1" width="4.3" height="15"/><rect x="11.7" y="2.5" rx="1.1" width="4.3" height="15"/></svg>'
+};
+// x increases towards the large end, y away from the front observer, z upwards.
+// The left observer looks along +x. Radii are 1/2 and 1 and axial length is 2.
+const R=1,r=.5,A=1,L=3.23,Z=2.14,B=3.23,H=4.28,T=4.87,X=2.06;
+const black='#000',blue='#336db9',violet='#7346a7',teal='#128478',red='#b4382c';
+const circle3=(x,y,z,rad)=>Array.from({length:160},(_,j)=>[x,y+rad*Math.cos(2*PI*j/160),z+rad*Math.sin(2*PI*j/160)]);
+function model(s){
+ const y=s*L,z=-s*Z,hx=-s*B;
+ const small=circle3(-A,y,z,r),big=circle3(A,y,z,R);
+ const profile=[big,small].map(k=>k.map(([x,y,z])=>[hx,y,z]));
+ const rim=[[-A,y,z-r],[A,y,z-R],[A,y,z+R],[-A,y,z+r]];
+ return {s,id:s===1?3:1,y,z,hx,small,big,rim,profile,front:rim.map(([x,y,z])=>[x,0,z])};
+}
+const models=[model(1),model(-1)];
+const add=(a,b)=>a.map((v,i)=>v+b[i]);
+const minus=(a,b)=>a.map((v,i)=>v-b[i]);
+function unit(a){const d=Math.hypot(...a);return a.map(q=>q/(d||1))}
+// Rotation about the vertical intersection of the Front and Profile Planes.
+function openSide(m,[x,y,z],a){
+ const c=a===90?0:Math.cos(a*RAD),s=Math.sin(a*RAD);
+ return [m.hx+(x-m.hx)*c-y*s,(x-m.hx)*s+y*c,z];
+}
+function hull(pts){
+ const p=pts.slice().sort((a,b)=>a[0]-b[0]||a[1]-b[1]);
+ const cross=(a,b,c)=>(b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0]);
+ const walk=arr=>{let path=[];for(let q of arr){
+    while(path.length>1&&cross(path[path.length-2],path[path.length-1],q)<=0)path.pop();
+    path.push(q);
+ }path.pop();return path};
+ return walk(p).concat(walk(p.reverse()));
+}
+function cone(m,P,fs){
+ const front=m.small.map(P),back=m.big.map(P),sil=hull([...front,...back]);
+ const id='coat'+m.id,c=P([A,m.y,m.z]),v=unit(minus(c,P([-A,m.y,m.z]))),d=[-v[1],v[0]];
+ const rad=Math.max(...back.map(t=>(t[0]-c[0])*d[0]+(t[1]-c[1])*d[1]));
+ const ends=[offset(c,-d[0]*rad,-d[1]*rad),offset(c,d[0]*rad,d[1]*rad)];
+ const stroke=fs*.119;
+ return '<defs><linearGradient id="'+id+'" gradientUnits="userSpaceOnUse" x1="'+ends[0][0]+'" y1="'+ends[0][1]+'" x2="'+ends[1][0]+'" y2="'+ends[1][1]+'"><stop stop-color="#ebb053"/><stop offset=".28" stop-color="#ffe5a1"/><stop offset=".58" stop-color="#f4bc56"/><stop offset="1" stop-color="#c67927"/></linearGradient></defs>'+
+ poly(sil,'url(#'+id+')',C.ink,stroke)+poly(front,'#8bd9c7',C.ink,stroke);
+}
+function sheet(P,pt,c,tint,fs){
+ const tr=(u,v)=>P(pt(u,v)),edge=[tr(0,0),tr(1,0),tr(1,1),tr(0,1)];
+ let out=poly(edge,tint,c,fs*.069,.21);
+ for(let t=1;t<8;t++){
+  out+=line(tr(t/8,0),tr(t/8,1),c,fs*.035,'',.19)+line(tr(0,t/8),tr(1,t/8),c,fs*.035,'',.19)
+ }
+ return out;
+}
+function leader(a,b,word,fs,c,anchor='middle'){
+ const end=offset(b,anchor==='end'?.39*fs:anchor==='start'?-.39*fs:0,anchor==='middle'?Math.sign(a[1]-b[1])*.68*fs:0);
+ return line(a,end,c,.094*fs)+dot(a,.151*fs,c)+txt(b,word,fs,black,700,anchor,3);
+}
+function look(q,dir,name,fs,label){
+ const d=unit(dir),at=t=>offset(q,t*fs*d[0],t*fs*d[1]);
+ return eye(q,fs,red)+arrow(at(1.31),at(3.1),red,fs*.145,fs*.59)+txt(label,name,fs,black,600,'middle',3);
+}
+function intro(m,P,fs,w,h){
+ const s=m.s,c=P([0,0,0]),b=box(m.big.concat(m.small).map(P));
+ const start=P([-X,0,0]),finish=P([X,0,0]);
+ let out=sheet(P,(u,v)=>[mix(-X,X,u),0,mix(-H,H,v)],blue,'#9ec7f3',fs)
+   +sheet(P,(u,v)=>[mix(-X,X,u),mix(-T,T,v),0],teal,'#8ddacc',fs);
+ out+=line(start,finish,C.ink,.153*fs)+dot(start,.17*fs)+dot(finish,.17*fs)
+   +txt(offset(start,-fs*.76,fs*.42),'X',fs,black,700,'middle',3)
+   +txt(offset(finish,fs*.76,-fs*.42),'Y',fs,black,700,'middle',3);
+ const front=P([X,0,H]),top=P([-X,T,0]);
+ out+=leader(front,offset(front,-fs*2.34,-fs*.94),'Front Plane',fs,blue,'end');
+ if(top[0]>fs*6.7)out+=leader(top,offset(top,-1.24*fs,0),'Top Plane',fs,teal,'end');
+ else out+=leader(top,[Math.max(3.1*fs,top[0]+.66*fs),top[1]-2.16*fs],'Top Plane',fs,teal);
+ for(const [name,dy,dz] of [['I',-1,1],['II',1,1],['III',1,-1],['IV',-1,-1]]){
+   const active=s===dy&&dz===-s;
+   const t=P([0,dy*2.95,dz*2.06]);
+   if(active){
+    const a=[s===1?b.x0-fs*1.55:b.x1+fs*1.55,b.cy];
+    out+=line([s===1?b.x0:b.x1,b.cy],a,'#6086ad',fs*.09,'3 4')+dot(a,1.12*fs,'#23549c')+txt(a,name,1.18*fs,'white',700);
+   }else out+=txt(t,name,fs*1.26,black,600,'middle',4);
+ }
+ const dirF=unit(minus(P([0,1,0]),c)),dirL=unit(minus(P([1,0,0]),c));
+ const right=P([X,-T,0]);
+ const dx=right[0]-c[0]+fs*3.55;
+ const f=[c[0]+dx,c[1]+dx*dirF[1]/dirF[0]];
+ const l=[c[0]-dx,c[1]-dx*dirL[1]/dirL[0]];
+ const a=clamp(f[0],fs*3.9,w-fs*3.91),b1=clamp(l[0],fs*3.68,w-fs*3.68);
+ out+=look(f,dirF,'Front observer',fs,[a,f[1]+1.55*fs]);
+ out+=look(l,dirL,'Left observer',fs,[b1,l[1]+1.56*fs]);
+ return out;
+}
+function planes(m,a){
+ const s=m.s;
+ const f=(u,v)=>[mix(m.hx,s*1.64,u),0,-s*H*v];
+ const l=(u,v)=>openSide(m,[m.hx,s*T*u,-s*H*v],a);
+ return {f,l};
+}
+const corners=fn=>[fn(0,0),fn(1,0),fn(1,1),fn(0,1)];
+const origin=[0,0,0];
+function pose(m,p,w,h,fs){
+ const zoom=ramp(p,.08,.77),fold=ramp(p,1.16,1.65),align=ramp(p,1.65,1.83),pack=ramp(p,1.83,2);
+ const angle=fold*90,az=mix(-64,-45,zoom)*(1-align),el=mix(15,19,zoom)*(1-align);
+ const cam=camera(az,el);
+ const sc0=Math.min((w-10.85*fs)/10.63,(h-4.2*fs)/9.24);
+ const sc1=Math.min((w-4.45*fs)/9.77,(h-5.78*fs)/5.97);
+ const sc2=Math.min((w-3.65*fs)/4.88,(h-5.57*fs)/2.33);
+ const sc=mix(mix(sc0,sc1,zoom),sc2,pack);
+ // Keep the Front Plane still as the Profile Plane turns, then centre the flat drawing.
+ const target=[0,m.y,m.z],hinge=[m.hx,0,m.z];
+ const A0=camera(-64,15)(target),c1=camera(-45,19),A1=minus(c1(target),c1(hinge));
+ const ref=between(A0.map(v=>v*sc0),A1.map(v=>v*sc1),zoom);
+ const tr=cam(target);
+ let x=w/2+ref[0]-sc*tr[0],y=h/2+ref[1]-sc*tr[1];
+ if(p>=1){
+  const anchor=cam(hinge);
+  x=w/2-sc*anchor[0];
+  y=h/2-sc*anchor[1];
+ }
+ const P=transform(cam,{x,y,sc});
+ return {P,angle,sc,pack,align,zoom};
+}
+function projectors(m,P,fs,t){
+ let g='';
+ function join(p,q,c){
+   const start=P(p),tip=P(between(p,q,t));
+   g+=line(start,tip,c,fs*.081,'5 5',.85)+dot(tip,fs*.14,c,'#fff',.6);
+ }
+ m.rim.forEach((q,i)=>join(q,m.front[i],blue));
+ for(const j of [0,40,80,120])join(m.big[j],m.profile[0][j],violet);
+ for(const j of [40,120])join(m.small[j],m.profile[1][j],violet);
+ return g;
+}
+function views(m,pose,fs,op){
+ const {P,angle,sc,pack,align}=pose;
+ const s=m.s;
+ // After unfolding, remove equal margins from the two views to set the drawing-symbol gap.
+ const shift=s*(B-1.25)*pack*sc;
+ const F=v=>offset(P(v),-shift,0);
+ const S=v=>offset(P(openSide(m,v,angle)),shift,0);
+ const fc=F([0,0,m.z]),lc=S([m.hx,m.y,m.z]);
+ const lw=mix(fs*.15,sc*.032,pack);
+ let out='';
+ const front=m.front.map(F),outer=m.profile[0].map(S),inner=m.profile[1].map(S);
+ const fade=1-ramp(pack,0,.94);
+ out+=group(poly(front,'#d6e9ff')+poly(outer,'#eadfff')+poly(inner,'#bef0e5'),fade*.81);
+ out+=poly(front,'none',black,lw)+poly(outer,'none',black,lw)+poly(inner,'none',black,lw);
+ 
+ if(pack>0){
+  const edgeA=Math.min(fc[0],lc[0])-1.14*sc,edgeB=Math.max(fc[0],lc[0])+1.14*sc;
+  const unit=sc*.028;
+  const dash=[unit*10,unit*2,unit*1.5,unit*2].join(' ');
+  const axes=line([edgeA,lc[1]],[edgeB,lc[1]],black,Math.max(1,sc*.011),dash)
+   +line(offset(lc,0,-1.16*sc),offset(lc,0,1.16*sc),black,Math.max(1,sc*.011),dash);
+  out+=group(axes,ramp(pack,.38,.97));
+ }
+ return group(out,op);
+}
+function viewLabels(m,po,fs,w,h,p){
+ const {P,sc,angle,pack,align}=po;
+ const s=m.s;
+ const fixed=P([0,0,m.z]),side=P(openSide(m,[m.hx,m.y,m.z],angle));
+ const shift=s*(B-1.25)*pack*sc;
+ const fx=fixed[0]-shift,sx=side[0]+shift;
+ const f=planes(m,angle).f,l=planes(m,angle).l;
+ const topF=P(f(B/T,s>0?0:1)),topS=P(l(L/T,s>0?0:1));
+ const bottomF=P(f(B/T,s>0?1:0)),bottomS=P(l(L/T,s>0?1:0));
+ const clampX=(x,t)=>clamp(x,t*fs,w-t*fs);
+ const label=(x,y,name,size)=>txt([x,clamp(y,size*.74,h-size*.74)],name,size,black,700,'middle',4);
+ const showPlanes=ramp(p,.52,.85)*(1-ramp(p,1.04,1.29));
+ const showViews=ramp(p,.7,.96);
+ let names='';
+ if(showPlanes>0){
+  const fp=[clampX(topF[0],3.2),topF[1]-2.02*fs],sp=[clampX(topS[0],3.37),topS[1]-2.02*fs];
+  names+=group(leader(topF,fp,'Front Plane',fs,blue)+leader(topS,sp,'Profile Plane',fs,violet),showPlanes);
+ }
+ if($('labels').checked&&showViews>0){
+  const fy=mix(bottomF[1]+2.0*fs,h/2+sc*1.17+1.34*fs,pack);
+  const sy=mix(bottomS[1]+2.0*fs,h/2+sc*1.17+1.34*fs,pack);
+  names+=group(label(clampX(fx,2.99),fy,'Front view',fs*1.08)+label(clampX(sx,3.65),sy,'Left-side view',fs*1.08),showViews);
+ }
+ return names;
+}
+function diagram(m,p,w0,h0){
+ const scale=Math.min(1,w0/510,h0/338),w=w0/scale,h=h0/scale;
+ const fs=clamp(Math.min(w/34,h/23),14,32);
+ const po=pose(m,p,w,h,fs),{P,angle,pack,zoom,align}=po;
+ const isIntro=1-ramp(p,.02,.24),isPair=ramp(p,.27,.61)*(1-ramp(p,1.69,1.84));
+ const obj=1-ramp(p,1,1.16),projections=ramp(p,.54,.88);
+ let g='';
+ if(isIntro>0)g+=group(intro(m,P,fs,w,h),isIntro);
+ // In third angle the observer sees the cone through the two projection planes.
+ if(obj>0&&m.id===3)g+=group(cone(m,P,fs),obj);
+ if(isPair>0){
+  const {f,l}=planes(m,angle);
+  const sheets=sheet(P,f,blue,'#90b8f5',fs)+sheet(P,l,violet,'#c8a2e7',fs);
+  const a=P(f(0,0)),b=P(f(0,1));
+  const axis=line(a,b,'#3c4250',fs*.153)+dot(a,fs*.17)+dot(b,fs*.17);
+  g+=group(sheets+axis,isPair);
+ }
+ if(obj>0&&m.id===1)g+=group(cone(m,P,fs),obj);
+ if($('guides').checked&&p>.37&&p<1.15)g+=group(projectors(m,P,fs,ramp(p,.37,.76)),ramp(p,.37,.54)*(1-ramp(p,1,1.15)));
+ if(projections>0)g+=views(m,po,fs,projections);
+ if(p>.50)g+=viewLabels(m,po,fs,w,h,p);
+ return group(g,1,'transform="scale('+scale+')"');
+}
+const steps=['Place the truncated cone','Project both views','Read the projection symbols'];
+const total=2;
+const state={step:-1,pos:0,auto:false,moving:false,tick:0,wait:0,raf:0};
+const duration=[0,3300,4400],holds=[3300,4300,0];
+$('jump').innerHTML=['Place the cone','Both views','Symbols'].map((name,i)=>'<option value="'+i+'">'+(i+1)+' / 3  ·  '+name+'</option>').join('');
+$('jump').onchange=()=>{const n=+$('jump').value;$('jump').blur();advance(n)};
+function sync(n){
+ $('heading').textContent=steps[n];$('jump').value=n;
+ $('prev').disabled=$('replay').disabled=n===0;
+ for(const m of models){
+  const k=m.id,third=m.s===1;
+  const list=third?['Observer','Plane','Object']:['Observer','Object','Plane'];
+  $('order'+k).innerHTML=list.map(v=>'<span class="part">'+icons[v]+v+'</span>').join(icons.arrow);
+  $('order'+k).setAttribute('aria-label',list.join(' then '));
+  const [lead,body]=[
+   [third?'Quadrant III':'Quadrant I',third?'The cone is below the Top Plane and behind the Front Plane.':'The cone is above the Top Plane and in front of the Front Plane.'],
+   ['Front view and left-side view',third?'Both views form on planes between the observers and the cone.':'Both views form on planes beyond the cone.'],
+   [third?'Circles on the left':'Circles on the right',third?'The left-side view appears beside the small end of the cone.':'The left-side view appears beside the large end of the cone.']
+  ][n];
+  $('note'+k).innerHTML='<strong>'+lead+'</strong>'+body;
+  $('scene'+k).setAttribute('aria-label',lead+'. '+body+' The smaller end of the cone faces left.');
+ }
+}
+function paint(){
+ const p=state.pos,n=Math.ceil(p-1e-8)||0;
+ if(state.step!==n){state.step=n;sync(n)}
+ $('next').disabled=p>=total;
+ $('timeline').value=p;$('timeline').style.setProperty('--pct',p*50+'%');
+ $('timeline').setAttribute('aria-valuetext','Step '+(n+1)+' of 3. '+steps[n]);
+ for (const m of models)renderSvg('scene'+m.id,(w,h)=>diagram(m,p,w,h));
+}
+function playIcon(){
+ const inMotion=state.auto||state.moving;
+ const wording=inMotion?'Pause':state.pos===0?'Play all':state.pos===total?'Replay':'Play';
+ $('play').innerHTML=(inMotion?icons.pause:icons.play)+wording;
+ $('play').setAttribute('aria-label',wording);
+}
+function stop(){
+ cancelAnimationFrame(state.raf);state.raf=0;state.auto=false;state.moving=false;state.wait=0;state.tick=0;playIcon();
+}
+function seek(pos){
+ stop();state.pos=clamp(pos,0,total);paint();playIcon();
+}
+function frame(now){
+ if(!state.auto&&!state.moving)return;
+ const dt=state.tick?Math.min(now-state.tick,105)*Number($('speed').value):0;
+ state.tick=now;
+ if(state.moving){
+   const k=state.step;
+   state.pos=Math.min(k,state.pos+dt/duration[k]);paint();
+   if(state.pos>=k-1e-8){
+     if(state.pos!==k){state.pos=k;paint()}state.moving=false;state.wait=holds[k];
+     if(k===total||!state.auto){stop();return}
+   }
+ }else if(state.auto){
+   state.wait-=dt;
+   if(state.wait<=0){
+    if(state.step>=total){stop();return}
+    advance(state.step+1,true);return;
+   }
+ }
+ state.raf=requestAnimationFrame(frame);
+}
+function advance(index,auto=false){
+ stop();
+ const n=clamp(index,0,total);
+ if(n===0){seek(n);return}
+ state.pos=n-1+.00001;state.auto=auto;state.moving=true;paint();playIcon();
+ state.raf=requestAnimationFrame(frame);
+}
+function toggle(){
+ if(state.auto||state.moving){stop();return}
+ if(state.pos>=total)seek(0);
+ state.auto=true;
+ state.moving=state.pos<state.step-1e-8;
+ state.wait=state.pos===0?holds[0]:450;state.tick=0;
+ playIcon();state.raf=requestAnimationFrame(frame);
+}
+function previous(){
+ if(state.step<=0)return;
+ seek(state.step-1);
+}
+function next(){
+ if(state.pos>=total||state.step===total&&state.moving)return;
+ if(state.pos<state.step-1e-8&&!state.moving){
+    state.moving=true;state.auto=false;state.tick=0;playIcon();
+    state.raf=requestAnimationFrame(frame);
+ }else advance(state.step+1);
+}
+$('next').onclick=next;$('prev').onclick=previous;$('play').onclick=toggle;
+$('restart').onclick=()=>seek(0);$('replay').onclick=()=>advance(state.step);
+$('timeline').oninput=e=>{
+ const p=Number(e.target.value);
+ seek(Math.abs(p-Math.round(p))<.065?Math.round(p):p);
+};
+$('guides').onchange=paint;$('labels').onchange=paint;
+$('ticks').innerHTML=Array.from({length:total-1},(_,k)=>`<i class="tick" style="left:${(k+1)*100/total}%"></i>`).join('');
+function fullIcon(){
+ const inside=!!(document.fullscreenElement||document.webkitFullscreenElement||document.body.classList.contains('present'));
+ const label=inside?'Exit fullscreen':'Fullscreen';
+ $('full').innerHTML=inside?icons.small:icons.full;
+ $('full').title=label+' (F)';$('full').setAttribute('aria-label',label);
+}
+async function fullscreen(){
+ const d=document.documentElement;
+ const fallback=()=>{document.body.classList.toggle('present');window.scrollTo(0,0);fullIcon();paint()};
+ try{
+  if(document.fullscreenElement)await document.exitFullscreen();
+  else if(document.webkitFullscreenElement)document.webkitExitFullscreen();
+  else if(document.body.classList.contains('present'))fallback();
+  else if(d.requestFullscreen)await d.requestFullscreen();
+  else if(d.webkitRequestFullscreen)d.webkitRequestFullscreen();
+  else fallback();
+ }catch(err){fallback()}
+}
+$('full').onclick=fullscreen;
+document.addEventListener('fullscreenchange',fullIcon);document.addEventListener('webkitfullscreenchange',fullIcon);
+document.addEventListener('keydown',ev=>{
+ if(ev.ctrlKey||ev.metaKey||ev.altKey)return;
+ if(ev.target.tagName==='SELECT')return;
+ if(ev.code==='Space'&&ev.target.tagName==='BUTTON'&&ev.target.id!=='play')return;
+ if(/^[1-3]$/.test(ev.key)){advance(Number(ev.key)-1);return}
+
+ if(ev.target.type==='range'&&['ArrowLeft','ArrowRight','Home','End','PageUp','PageDown'].includes(ev.key)){
+   if(['ArrowLeft','ArrowRight'].includes(ev.key)){
+      ev.preventDefault();
+      const dir=ev.key==='ArrowLeft'?-1:1;
+      if(dir<0)previous();else next();
+   }
+   return;
+ }
+ if(ev.code==='Space'&&ev.target.type==='checkbox')return;
+ if(ev.code==='Space'){ev.preventDefault();toggle()}
+ else if(ev.key==='ArrowRight'){ev.preventDefault();next()}
+ else if(ev.key==='ArrowLeft'){ev.preventDefault();previous()}
+ else if(ev.key==='Home'){ev.preventDefault();seek(0)}
+ else if(ev.key==='End'){ev.preventDefault();seek(total)}
+ else if(ev.key.toLowerCase()==='r'&&state.step!==0)advance(state.step);
+ else if(ev.key.toLowerCase()==='f')fullscreen();
+ else if(ev.key==='Escape'&&document.body.classList.contains('present'))fullscreen();
+});
+document.addEventListener('visibilitychange',()=>{state.tick=0});
+const observer=new ResizeObserver(()=>paint());
+observer.observe($('app'));observer.observe($('plot3'));observer.observe($('plot1'));
+window.addEventListener('resize',paint);
+$('speed').onchange=()=>$('speed').blur();
+fullIcon();seek(0);
+</script>
+</body>
+</html>
