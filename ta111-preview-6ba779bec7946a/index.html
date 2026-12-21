@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="referrer" content="no-referrer">
+  <title>Lecture Materials | TA111 Engineering Graphics | Pranamesh Chakraborty</title>
+  <link rel="stylesheet" href="course.css">
+  <script src="course.js" defer></script>
+</head>
+<body data-view="lectures">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="masthead">
+    <div class="masthead-inner">
+      <a class="site-name" href="/">Pranamesh Chakraborty</a>
+      <span class="affiliation">Indian Institute of Technology Kanpur</span>
+    </div>
+  </header>
+  <main id="main" class="page">
+    <section class="intro" aria-labelledby="course-title">
+      <div class="course-label">TA111 · COURSE RESOURCES</div>
+      <h1 id="course-title">Engineering Graphics</h1>
+      <p class="byline">Instructor: Pranamesh Chakraborty <span aria-hidden="true">·</span> IIT Kanpur</p>
+      <nav class="tabs" aria-label="Course resources">
+        <a id="lectures-link" href="index.html" aria-current='page'>Lecture Materials</a>
+        <a id="library-link" href="visualizations.html" >Visualization Library</a>
+      </nav>
+    </section>
+    <section class="resource-section" aria-labelledby="resource-title">
+      <div class="section-heading">
+        <div>
+          <h2 id="resource-title">Lecture Materials</h2>
+          <p>Lecture slides and interactive demonstrations, organized in course order.</p>
+        </div>
+        <a class="switch-link" href="visualizations.html" id="switch-link">Browse the visualization library <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="toolbar" role="search" aria-label="Find course resources">
+        <div class="search-field">
+          <label for="search">Search</label>
+          <input type="search" id="search" placeholder="Search lecture titles, topics or keywords" autocomplete="off">
+        </div>
+        <div class="category-field">
+          <label for="category">Topic</label>
+          <select id="category"><option value="">All topics</option></select>
+        </div>
+        <button type="button" id="reset">Clear filters</button>
+      </div>
+      <div class="status-line"><p id="result-count" role="status" aria-live="polite">Loading resources…</p></div>
+      <div id="results" aria-busy="true"></div>
+      <div class="local-preview" id="local-preview" hidden>
+        <p>Select the accompanying resources.csv to preview the website locally. On GitHub Pages, the file loads automatically.</p>
+        <label for="local-csv">Choose resources.csv</label>
+        <input type="file" id="local-csv" accept=".csv,text/csv">
+      </div>
+      <noscript><p>Please enable JavaScript to view the course resources and use search.</p></noscript>
+    </section>
+  </main>
+  <footer><div>TA111: Engineering Graphics <span aria-hidden="true">·</span> Department of Civil Engineering, IIT Kanpur</div></footer>
+</body>
+</html>
